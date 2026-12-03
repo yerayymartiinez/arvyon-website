@@ -251,11 +251,11 @@
     var form = $('#contactForm');
     if (!form) return;
     var statusEl = $('#formStatus'), btn = $('#submitBtn'), btnText = $('.btn__text', btn);
-    var nombre = $('#nombre'), email = $('#email');
+    var nombre = $('#nombre'), email = $('#email'), consent = $('#consent');
 
     function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
     function setInvalid(input, bad) {
-      var f = input.closest('.field');
+      var f = input.closest('.field, .consent-wrap');
       f.classList.toggle('is-invalid', bad);
       input.setAttribute('aria-invalid', String(bad));
     }
@@ -263,12 +263,13 @@
 
     nombre.addEventListener('input', function () { if (nombre.value.trim()) setInvalid(nombre, false); });
     email.addEventListener('input', function () { if (validEmail(email.value.trim())) setInvalid(email, false); });
+    consent.addEventListener('change', function () { if (consent.checked) setInvalid(consent, false); });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var okName = !!nombre.value.trim(), okMail = validEmail(email.value.trim());
-      setInvalid(nombre, !okName); setInvalid(email, !okMail);
-      if (!okName || !okMail) { (okName ? email : nombre).focus(); say('', ''); return; }
+      var okName = !!nombre.value.trim(), okMail = validEmail(email.value.trim()), okConsent = consent.checked;
+      setInvalid(nombre, !okName); setInvalid(email, !okMail); setInvalid(consent, !okConsent);
+      if (!okName || !okMail || !okConsent) { (!okName ? nombre : !okMail ? email : consent).focus(); say('', ''); return; }
 
       var data = {
         nombre: nombre.value.trim(),
@@ -276,13 +277,14 @@
         email: email.value.trim(),
         servicio: $('#servicio').value,
         mensaje: $('#mensaje').value.trim(),
+        consent: true,
         web: form.elements['web'] ? form.elements['web'].value : ''
       };
       if (form.elements['web'] && form.elements['web'].value) return; /* spam */
 
       if (!FORM_ENDPOINT) {
         var body = 'Nombre: ' + data.nombre + '\nEmpresa: ' + data.empresa + '\nCorreo: ' + data.email +
-                   '\nServicio: ' + (data.servicio || '—') + '\n\n' + data.mensaje;
+                   '\nServicio: ' + (data.servicio || '—') + '\n\n' + data.mensaje + '\n\n(Acepto la política de privacidad de ARVYON.)';
         window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Solicitud de presupuesto — ' + data.nombre) + '&body=' + encodeURIComponent(body);
         say('Hemos abierto tu programa de correo con el mensaje listo. Pulsa enviar allí. Si no se abre, escríbenos a <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>.', '');
         return;

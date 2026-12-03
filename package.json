@@ -6,5 +6,10 @@
   "dependencies": {
     "nodemailer": "^6.9.16"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check:legal": "! grep -n 'class=\"todo\"' *.html && echo 'Legal: sin campos pendientes' || (echo 'FALTAN campos legales por completar (marcados en amarillo)'; exit 1)"
+  }
 }

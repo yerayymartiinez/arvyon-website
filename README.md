@@ -58,6 +58,16 @@ Variables de entorno necesarias en Vercel (Settings → Environment Variables):
 
 Nunca guardes estos valores en el código: el repositorio es público.
 
+## Antes de publicar (cumplimiento legal)
+
+Las páginas `aviso-legal.html`, `privacidad.html` y `cookies.html` están redactadas, pero los datos del titular los tienes que completar tú (LSSI-CE, art. 10). Los campos pendientes aparecen resaltados en amarillo. Para listarlos:
+
+```bash
+npm run check:legal
+```
+
+Debe terminar sin pendientes antes de hacer pública la web. Si algún día añades cookies, analítica, mapas, vídeos incrustados u otros recursos de terceros, hay que actualizar la política de cookies y añadir un banner de consentimiento. Estos textos son una base y conviene que los revise un profesional.
+
 ## Licencia
 
 © 2026 ARVYON. Todos los derechos reservados.

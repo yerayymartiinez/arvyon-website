@@ -400,6 +400,15 @@
             <!-- Campo trampa para spam: los usuarios no lo ven -->
             <div class="form__trap" aria-hidden="true"><label>No rellenar <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
 
+            <div class="consent-wrap">
+              <label class="consent">
+                <input type="checkbox" id="consent" name="consent" required aria-describedby="consentError">
+                <span>He leído y acepto la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y consiento que ARVYON trate mis datos para responder a mi solicitud. <span class="consent__req" aria-hidden="true">*</span></span>
+              </label>
+              <span class="field__error" id="consentError" role="alert">Marca la casilla para poder enviar la solicitud.</span>
+            </div>
+            <p class="form__info"><strong>Información básica sobre protección de datos.</strong> Responsable: ARVYON. Finalidad: atender tu solicitud. Base jurídica: tu consentimiento. Destinatarios: proveedores de alojamiento y correo (encargados del tratamiento). Derechos: acceso, rectificación, supresión y otros, escribiendo a info@arvyon.com. Más información en la <a href="privacidad.html" target="_blank" rel="noopener">política de privacidad</a>.</p>
+
             <button type="submit" class="btn btn--primary btn--full" id="submitBtn">
               <span class="btn__text">Enviar solicitud</span>
             </button>
@@ -431,7 +440,7 @@
       </div>
       <div class="footer__bottom">
         <p>&copy; 2026 ARVYON. Todos los derechos reservados.</p>
-        <p class="footer__legal"><a href="#">Política de privacidad</a><a href="#">Aviso legal</a></p>
+        <p class="footer__legal"><a href="privacidad.html">Política de privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="cookies.html">Cookies</a></p>
       </div>
     </div>
   </footer>
