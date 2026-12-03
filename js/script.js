@@ -240,13 +240,11 @@
   /* ==========================================================
      FORMULARIO DE CONTACTO
      ----------------------------------------------------------
-     Para recibir las solicitudes directamente (sin abrir el
-     correo del visitante), pega aquí la URL de un servicio de
-     formularios, por ejemplo Formspree: https://formspree.io/f/xxxxxxx
-     Si se deja vacío, se abre el programa de correo del visitante
-     con el mensaje ya redactado hacia info@arvyon.com.
+     Las solicitudes se envían a la función /api/contact (carpeta api/),
+     que las reenvía por Gmail. Si FORM_ENDPOINT se deja vacío, se abre
+     el programa de correo del visitante con el mensaje ya redactado.
      ========================================================== */
-  var FORM_ENDPOINT = '';
+  var FORM_ENDPOINT = '/api/contact';
   var CONTACT_EMAIL = 'info@arvyon.com';
 
   (function contactForm() {
@@ -277,7 +275,8 @@
         empresa: $('#empresa').value.trim(),
         email: email.value.trim(),
         servicio: $('#servicio').value,
-        mensaje: $('#mensaje').value.trim()
+        mensaje: $('#mensaje').value.trim(),
+        web: form.elements['web'] ? form.elements['web'].value : ''
       };
       if (form.elements['web'] && form.elements['web'].value) return; /* spam */
 

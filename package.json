@@ -1,0 +1,10 @@
+{
+  "name": "arvyon-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web corporativa de ARVYON",
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  },
+  "engines": { "node": ">=18" }
+}

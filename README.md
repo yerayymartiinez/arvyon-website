@@ -46,9 +46,17 @@ El proyecto es estático y se puede publicar en cualquier servicio de hosting:
 
 ## Formulario de contacto
 
-El formulario valida los campos en el navegador. Por defecto, al enviar abre el programa de correo del visitante con el mensaje redactado hacia `info@arvyon.com`.
+El formulario valida en el navegador y envía los datos a `api/contact.js`, una función de Vercel que reenvía cada solicitud por Gmail (con límite anti-spam y campo trampa).
 
-Para recibir las solicitudes directamente, crea un formulario en un servicio como [Formspree](https://formspree.io) y pega su URL en `FORM_ENDPOINT` al principio de la sección «Formulario de contacto» de `js/script.js`.
+Variables de entorno necesarias en Vercel (Settings → Environment Variables):
+
+| Variable | Qué es |
+|---|---|
+| `GMAIL_USER` | Cuenta Gmail que envía los correos |
+| `GMAIL_APP_PASSWORD` | Contraseña de aplicación de esa cuenta (16 caracteres, no la contraseña normal) |
+| `CONTACT_TO` | Dirección que recibe las solicitudes (opcional; por defecto `GMAIL_USER`) |
+
+Nunca guardes estos valores en el código: el repositorio es público.
 
 ## Licencia
 
