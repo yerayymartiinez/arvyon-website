@@ -1,299 +1,299 @@
 /* ========================================================
    ARVYON — AI & Automation Studio
-   Premium Redesign — JavaScript
    ======================================================== */
 (function () {
   'use strict';
 
-  /* ---- DOM ---- */
-  var header   = document.getElementById('header');
-  var toggle   = document.getElementById('menuToggle');
-  var nav      = document.getElementById('mainNav');
-  var navLinks = document.querySelectorAll('.header__nav-link');
-  var form     = document.getElementById('contactForm');
-  var success  = document.getElementById('formSuccess');
-  var sections = document.querySelectorAll('section[id]');
-  var canvas   = document.getElementById('bgCanvas');
-  var lineFill = document.getElementById('processLineFill');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
   /* ==========================================================
-     PARTICLE CANVAS BACKGROUND
+     CABECERA: sombra al hacer scroll + menú móvil + sección activa
      ========================================================== */
-  (function initCanvas() {
-    if (!canvas) return;
-    var ctx = canvas.getContext('2d');
-    var particles = [];
-    var mouse = { x: -500, y: -500 };
-    var w, h;
+  (function header() {
+    var el = $('#header'), toggle = $('#menuToggle'), nav = $('#mainNav');
+    if (!el) return;
 
-    function resize() {
-      w = canvas.width  = window.innerWidth;
-      h = canvas.height = window.innerHeight;
+    function onScroll() { el.classList.toggle('is-scrolled', window.scrollY > 8); }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    function setMenu(open) {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
     }
-    resize();
-    window.addEventListener('resize', resize);
+    toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
+    $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    window.matchMedia('(min-width: 861px)').addEventListener('change', function () { setMenu(false); });
 
-    document.addEventListener('mousemove', function (e) {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    });
-
-    function Particle() {
-      this.x = Math.random() * w;
-      this.y = Math.random() * h;
-      this.vx = (Math.random() - 0.5) * 0.3;
-      this.vy = (Math.random() - 0.5) * 0.3;
-      this.r  = Math.random() * 1.5 + 0.5;
+    var links = $$('.header__list a');
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          links.forEach(function (a) { a.removeAttribute('aria-current'); });
+          var a = map[en.target.id];
+          if (a) a.setAttribute('aria-current', 'true');
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
     }
-
-    var count = Math.min(80, Math.floor(w * h / 15000));
-    for (var i = 0; i < count; i++) particles.push(new Particle());
-
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-
-      for (var i = 0; i < particles.length; i++) {
-        var p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(23, 107, 255, 0.35)';
-        ctx.fill();
-
-        /* Connect nearby particles */
-        for (var j = i + 1; j < particles.length; j++) {
-          var p2 = particles[j];
-          var dx = p.x - p2.x;
-          var dy = p.y - p2.y;
-          var dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 140) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = 'rgba(23, 107, 255, ' + (0.06 * (1 - dist / 140)) + ')';
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-          }
-        }
-
-        /* Mouse interaction */
-        var mdx = p.x - mouse.x;
-        var mdy = p.y - mouse.y;
-        var mDist = Math.sqrt(mdx * mdx + mdy * mdy);
-        if (mDist < 160) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = 'rgba(113, 60, 255, ' + (0.12 * (1 - mDist / 160)) + ')';
-          ctx.lineWidth = 0.6;
-          ctx.stroke();
-        }
-      }
-
-      requestAnimationFrame(draw);
-    }
-    draw();
   })();
 
   /* ==========================================================
-     HEADER — Scroll effect
+     DEMO EN DIRECTO: una solicitud entra, la IA la entiende,
+     y sale resuelta. Es ilustrativa y se repite en bucle.
      ========================================================== */
-  function onScroll() {
-    if (window.scrollY > 30) {
-      header.classList.add('header--scrolled');
-    } else {
-      header.classList.remove('header--scrolled');
+  (function flowDemo() {
+    var root = $('#flow');
+    if (!root) return;
+    var stage = $('#flowStage'), svg = $('#flowLines'), engine = $('#engine'),
+        status = $('#engineStatus'), log = $('#flowLog');
+    var ins = $$('[data-in]', root), outs = $$('[data-out]', root);
+    var NS = 'http://www.w3.org/2000/svg';
+
+    var idleSub = outs.map(function (n) { return $('.node__s', n).textContent; });
+
+    var scenarios = [
+      { i: 0, o: 0, read: 'Presupuesto para reforma de local', intent: 'Oportunidad de venta, prioridad alta',
+        done: 'Contacto y tarea creados en el CRM', outSub: 'Contacto creado' },
+      { i: 1, o: 2, read: '«¿Tenéis hueco el jueves por la tarde?»', intent: 'Quiere reservar una cita',
+        done: 'Cita confirmada y recordatorio programado', outSub: 'Cita confirmada' },
+      { i: 2, o: 1, read: 'Nuevo pedido desde la web', intent: 'Datos del pedido extraídos',
+        done: 'Factura generada y enviada al cliente', outSub: 'Factura enviada' }
+    ];
+
+    var inPaths = [], outPaths = [], packet, timers = [], running = false, clock = 9 * 60 + 2;
+
+    function el(name, attrs) {
+      var n = document.createElementNS(NS, name);
+      Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+      return n;
     }
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+    function center(node, side) {
+      var s = stage.getBoundingClientRect(), r = node.getBoundingClientRect();
+      var vertical = window.matchMedia('(max-width: 860px)').matches;
+      if (vertical) return { x: r.left - s.left + r.width / 2, y: (side === 'bottom' ? r.bottom : r.top) - s.top };
+      return { x: (side === 'right' ? r.right : r.left) - s.left, y: r.top - s.top + r.height / 2 };
+    }
+    function curve(a, b) {
+      var vertical = window.matchMedia('(max-width: 860px)').matches;
+      if (vertical) { var my = (a.y + b.y) / 2; return 'M' + a.x + ',' + a.y + ' C' + a.x + ',' + my + ' ' + b.x + ',' + my + ' ' + b.x + ',' + b.y; }
+      var mx = (a.x + b.x) / 2; return 'M' + a.x + ',' + a.y + ' C' + mx + ',' + a.y + ' ' + mx + ',' + b.y + ' ' + b.x + ',' + b.y;
+    }
 
-  /* ==========================================================
-     MOBILE MENU
-     ========================================================== */
-  function toggleMenu() {
-    var isOpen = nav.classList.toggle('open');
-    toggle.classList.toggle('active');
-    toggle.setAttribute('aria-expanded', isOpen);
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-  }
-  function closeMenu() {
-    nav.classList.remove('open');
-    toggle.classList.remove('active');
-    toggle.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  }
-  toggle.addEventListener('click', toggleMenu);
-  navLinks.forEach(function (link) { link.addEventListener('click', closeMenu); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && nav.classList.contains('open')) closeMenu();
-  });
+    function build() {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      inPaths = []; outPaths = [];
+      var vertical = window.matchMedia('(max-width: 860px)').matches;
+      var core = engine;
+      ins.forEach(function (n) {
+        var p = el('path', { d: curve(center(n, vertical ? 'bottom' : 'right'), center(core, vertical ? 'top' : 'left')) });
+        svg.appendChild(p); inPaths.push(p);
+      });
+      outs.forEach(function (n) {
+        var p = el('path', { d: curve(center(core, vertical ? 'bottom' : 'right'), center(n, vertical ? 'top' : 'left')) });
+        svg.appendChild(p); outPaths.push(p);
+      });
+      var g = el('g', { opacity: 0 });
+      g.appendChild(el('circle', { r: 11, fill: 'rgba(77,142,255,.28)' }));
+      g.appendChild(el('circle', { r: 4.5, fill: '#fff' }));
+      svg.appendChild(g); packet = g;
+    }
 
-  /* ==========================================================
-     ACTIVE NAV LINK
-     ========================================================== */
-  function updateActive() {
-    var scrollPos = window.scrollY + 120;
-    sections.forEach(function (sec) {
-      var top = sec.offsetTop;
-      var h = sec.offsetHeight;
-      var id = sec.getAttribute('id');
-      if (scrollPos >= top && scrollPos < top + h) {
-        navLinks.forEach(function (link) {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === '#' + id) link.classList.add('active');
-        });
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+    function stamp() {
+      clock += 1 + Math.floor(Math.random() * 3);
+      var h = Math.floor(clock / 60) % 24, m = clock % 60;
+      return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+    }
+    function addLog(text, ok) {
+      var li = document.createElement('li');
+      if (ok) li.className = 'is-ok';
+      li.innerHTML = '<time></time><svg class="i" aria-hidden="true"><use href="#i-' + (ok ? 'check' : 'arrow') + '"/></svg><span></span>';
+      $('time', li).textContent = stamp();
+      $('span', li).textContent = text;
+      log.appendChild(li);
+      while (log.children.length > 4) log.removeChild(log.firstChild);
+    }
+
+    function travel(path, ms, cb) {
+      if (reduceMotion) { cb(); return; }
+      var len = path.getTotalLength(), t0 = null;
+      packet.setAttribute('opacity', 1);
+      function step(ts) {
+        if (!running) return;
+        if (t0 === null) t0 = ts;
+        var k = Math.min(1, (ts - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+        var pt = path.getPointAtLength(len * e);
+        packet.setAttribute('transform', 'translate(' + pt.x + ',' + pt.y + ')');
+        if (k < 1) requestAnimationFrame(step); else { packet.setAttribute('opacity', 0); cb(); }
       }
-    });
-  }
-  window.addEventListener('scroll', updateActive, { passive: true });
-  updateActive();
+      requestAnimationFrame(step);
+    }
 
-  /* ==========================================================
-     SCROLL REVEAL
-     ========================================================== */
-  (function initReveal() {
-    var items = document.querySelectorAll('[data-reveal]');
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            var delay = parseInt(entry.target.getAttribute('data-delay')) || 0;
-            setTimeout(function () {
-              entry.target.classList.add('revealed');
-            }, delay);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-    );
-    items.forEach(function (el) { observer.observe(el); });
+    function reset() {
+      ins.forEach(function (n) { n.classList.remove('is-active'); });
+      outs.forEach(function (n, i) { n.classList.remove('is-done'); $('.node__s', n).textContent = idleSub[i]; });
+      inPaths.concat(outPaths).forEach(function (p) { p.setAttribute('class', ''); });
+      engine.classList.remove('is-working');
+      status.textContent = 'En espera';
+      packet && packet.setAttribute('opacity', 0);
+    }
+
+    var idx = 0;
+    function play() {
+      if (!running) return;
+      var s = scenarios[idx % scenarios.length]; idx++;
+      reset();
+      ins[s.i].classList.add('is-active');
+      inPaths[s.i].setAttribute('class', 'is-on');
+      var inLabel = $('.node__t', ins[s.i]).textContent;
+      addLog(inLabel + ': ' + s.read, false);
+      travel(inPaths[s.i], 900, function () {
+        if (!running) return;
+        engine.classList.add('is-working');
+        status.textContent = 'Entendiendo la solicitud…';
+        later(function () {
+          addLog('IA: ' + s.intent, false);
+          status.textContent = s.intent;
+          outPaths[s.o].setAttribute('class', 'is-on');
+          travel(outPaths[s.o], 900, function () {
+            if (!running) return;
+            engine.classList.remove('is-working');
+            status.textContent = 'Resuelto';
+            outPaths[s.o].setAttribute('class', 'is-done');
+            outs[s.o].classList.add('is-done');
+            $('.node__s', outs[s.o]).textContent = s.outSub;
+            addLog(s.done, true);
+            later(play, 2600);
+          });
+        }, 1100);
+      });
+    }
+
+    function staticState() {
+      reset();
+      scenarios.forEach(function (s) {
+        addLog($('.node__t', ins[s.i]).textContent + ': ' + s.read, false);
+        addLog(s.done, true);
+      });
+      while (log.children.length > 4) log.removeChild(log.firstChild);
+      outs.forEach(function (n, i) { n.classList.add('is-done'); });
+      outPaths.forEach(function (p) { p.setAttribute('class', 'is-done'); });
+      status.textContent = 'Resuelto';
+    }
+
+    function start() { if (running || reduceMotion) return; running = true; play(); }
+    function stop() { running = false; clearTimers(); }
+
+    build();
+    if (reduceMotion) { staticState(); }
+    var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(build, 120); });
+    window.addEventListener('load', build);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      new IntersectionObserver(function (en) { en[0].isIntersecting && !document.hidden ? start() : stop(); }, { threshold: 0.25 }).observe(root);
+      document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
+    } else if (!reduceMotion) { start(); }
   })();
 
   /* ==========================================================
-     PROCESS LINE ANIMATION
+     ANTES Y DESPUÉS: interruptor
      ========================================================== */
-  (function initProcessLine() {
-    if (!lineFill) return;
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            setTimeout(function () {
-              lineFill.classList.add('animated');
-            }, 400);
-            observer.unobserve(entry.target);
-          }
+  (function compare() {
+    var list = $('#cmp');
+    if (!list) return;
+    var btns = $$('.switch__btn');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var mode = b.getAttribute('data-mode');
+        list.setAttribute('data-mode', mode);
+        btns.forEach(function (x) {
+          var on = x === b;
+          x.classList.toggle('is-on', on);
+          x.setAttribute('aria-pressed', String(on));
         });
-      },
-      { threshold: 0.3 }
-    );
-    observer.observe(lineFill.parentElement);
+      });
+    });
   })();
 
   /* ==========================================================
-     SMOOTH SCROLL
+     SERVICIOS: "Hablar de esto" preselecciona el servicio
      ========================================================== */
-  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
-    anchor.addEventListener('click', function (e) {
-      var id = this.getAttribute('href');
-      if (id === '#') return;
-      var target = document.querySelector(id);
-      if (target) {
-        e.preventDefault();
-        window.scrollTo({ top: target.offsetTop - 72, behavior: 'smooth' });
-      }
+  (function servicePreset() {
+    var select = $('#servicio');
+    var names = { automatizacion: 'Automatización de procesos', ia: 'Soluciones con IA', gestion: 'Gestión de clientes', integraciones: 'Integraciones digitales' };
+    $$('[data-service]').forEach(function (a) {
+      a.addEventListener('click', function () { if (select) select.value = names[a.getAttribute('data-service')] || ''; });
     });
-  });
+  })();
 
   /* ==========================================================
-     CONTACT FORM
+     FORMULARIO DE CONTACTO
+     ----------------------------------------------------------
+     Para recibir las solicitudes directamente (sin abrir el
+     correo del visitante), pega aquí la URL de un servicio de
+     formularios, por ejemplo Formspree: https://formspree.io/f/xxxxxxx
+     Si se deja vacío, se abre el programa de correo del visitante
+     con el mensaje ya redactado hacia info@arvyon.com.
      ========================================================== */
-  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  var FORM_ENDPOINT = '';
+  var CONTACT_EMAIL = 'info@arvyon.com';
 
-  function showErr(inputId, errId) {
-    document.getElementById(inputId).classList.add('error');
-    document.getElementById(errId).classList.add('visible');
-  }
-  function clearErr(inputId, errId) {
-    document.getElementById(inputId).classList.remove('error');
-    document.getElementById(errId).classList.remove('visible');
-  }
+  (function contactForm() {
+    var form = $('#contactForm');
+    if (!form) return;
+    var statusEl = $('#formStatus'), btn = $('#submitBtn'), btnText = $('.btn__text', btn);
+    var nombre = $('#nombre'), email = $('#email');
 
-  var nombre = document.getElementById('nombre');
-  var email  = document.getElementById('email');
+    function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+    function setInvalid(input, bad) {
+      var f = input.closest('.field');
+      f.classList.toggle('is-invalid', bad);
+      input.setAttribute('aria-invalid', String(bad));
+    }
+    function say(msg, kind) { statusEl.className = 'form__status' + (kind ? ' is-' + kind : ''); statusEl.innerHTML = msg; }
 
-  if (nombre) nombre.addEventListener('input', function () {
-    if (nombre.value.trim()) clearErr('nombre', 'nombreError');
-  });
-  if (email) email.addEventListener('input', function () {
-    if (validEmail(email.value.trim())) clearErr('email', 'emailError');
-  });
+    nombre.addEventListener('input', function () { if (nombre.value.trim()) setInvalid(nombre, false); });
+    email.addEventListener('input', function () { if (validEmail(email.value.trim())) setInvalid(email, false); });
 
-  if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var ok = true;
+      var okName = !!nombre.value.trim(), okMail = validEmail(email.value.trim());
+      setInvalid(nombre, !okName); setInvalid(email, !okMail);
+      if (!okName || !okMail) { (okName ? email : nombre).focus(); say('', ''); return; }
 
-      if (!nombre.value.trim()) { showErr('nombre', 'nombreError'); ok = false; }
-      else clearErr('nombre', 'nombreError');
-
-      if (!email.value.trim() || !validEmail(email.value.trim())) { showErr('email', 'emailError'); ok = false; }
-      else clearErr('email', 'emailError');
-
-      if (!ok) return;
-
-      /* Show loader */
-      var btn = document.getElementById('submitBtn');
-      var btnText = btn.querySelector('.btn__text');
-      var btnLoader = btn.querySelector('.btn__loader');
-      btnText.style.display = 'none';
-      btnLoader.style.display = 'block';
-      btn.disabled = true;
-
-      var formData = {
-        nombre:   nombre.value.trim(),
-        empresa:  document.getElementById('empresa').value.trim(),
-        email:    email.value.trim(),
-        servicio: document.getElementById('servicio').value,
-        mensaje:  document.getElementById('mensaje').value.trim(),
-        timestamp: new Date().toISOString()
+      var data = {
+        nombre: nombre.value.trim(),
+        empresa: $('#empresa').value.trim(),
+        email: email.value.trim(),
+        servicio: $('#servicio').value,
+        mensaje: $('#mensaje').value.trim()
       };
+      if (form.elements['web'] && form.elements['web'].value) return; /* spam */
 
-      console.log('ARVYON — Formulario enviado:', formData);
+      if (!FORM_ENDPOINT) {
+        var body = 'Nombre: ' + data.nombre + '\nEmpresa: ' + data.empresa + '\nCorreo: ' + data.email +
+                   '\nServicio: ' + (data.servicio || '—') + '\n\n' + data.mensaje;
+        window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Solicitud de presupuesto — ' + data.nombre) + '&body=' + encodeURIComponent(body);
+        say('Hemos abierto tu programa de correo con el mensaje listo. Pulsa enviar allí. Si no se abre, escríbenos a <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>.', '');
+        return;
+      }
 
-      /*
-       * ============================================
-       * INTEGRACIÓN BACKEND
-       * ============================================
-       * Reemplazar este bloque con la llamada al servicio
-       * de formularios (EmailJS, Formspree, API propia, etc.)
-       *
-       * fetch('https://api.example.com/contact', {
-       *   method: 'POST',
-       *   headers: { 'Content-Type': 'application/json' },
-       *   body: JSON.stringify(formData)
-       * })
-       * .then(r => r.json())
-       * .then(d => { showSuccess(); })
-       * .catch(err => { console.error(err); });
-       * ============================================
-       */
-
-      /* Simulate brief delay for realism */
-      setTimeout(showSuccess, 800);
+      btn.disabled = true; btnText.textContent = 'Enviando…'; say('', '');
+      fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); say('Solicitud enviada. Te responderemos por correo lo antes posible.', 'ok'); })
+        .catch(function () { say('No hemos podido enviar la solicitud. Inténtalo de nuevo o escríbenos a <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>.', 'error'); })
+        .then(function () { btn.disabled = false; btnText.textContent = 'Enviar solicitud'; });
     });
-  }
-
-  function showSuccess() {
-    var groups = form.querySelectorAll('.contact-form__group, .contact-form__row');
-    groups.forEach(function (g) { g.style.display = 'none'; });
-    success.classList.add('visible');
-  }
-
+  })();
 })();

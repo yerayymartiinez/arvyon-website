@@ -7,22 +7,20 @@ Página web corporativa de **ARVYON**, un estudio especializado en inteligencia 
 - HTML5
 - CSS3 (Custom Properties, Grid, Flexbox)
 - JavaScript (Vanilla ES6)
-- Google Fonts (Inter)
+- Tipografías autoalojadas: Bricolage Grotesque (títulos) y Schibsted Grotesk (texto)
 
 ## Estructura
 
 ```
-arvyon-web/
 ├── index.html
-├── css/
-│   └── styles.css
-├── js/
-│   └── script.js
+├── css/styles.css
+├── js/script.js
 └── assets/
-    └── img/
-        ├── logo-arvyon.png
-        └── favicon-arvyon.png
+    ├── fonts/   (woff2 autoalojadas)
+    └── img/     (logo, marca, favicon, imagen para redes)
 ```
+
+> `arvyon-web/` es una copia antigua de la web. La versión actual es la de la raíz.
 
 ## Ejecutar en local
 
@@ -48,7 +46,9 @@ El proyecto es estático y se puede publicar en cualquier servicio de hosting:
 
 ## Formulario de contacto
 
-El formulario valida los campos en el frontend y está preparado para conectarse a un servicio externo. Buscar el comentario `INTEGRACIÓN BACKEND` en `js/script.js` para añadir el endpoint.
+El formulario valida los campos en el navegador. Por defecto, al enviar abre el programa de correo del visitante con el mensaje redactado hacia `info@arvyon.com`.
+
+Para recibir las solicitudes directamente, crea un formulario en un servicio como [Formspree](https://formspree.io) y pega su URL en `FORM_ENDPOINT` al principio de la sección «Formulario de contacto» de `js/script.js`.
 
 ## Licencia
 

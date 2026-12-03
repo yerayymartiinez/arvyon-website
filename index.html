@@ -3,350 +3,352 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ARVYON — AI & Automation Studio. Diseñamos sistemas inteligentes y automatizaciones que ayudan a tu negocio a trabajar mejor, ahorrar tiempo y crecer.">
-  <meta name="keywords" content="automatización, inteligencia artificial, IA, procesos digitales, integración, CRM, ARVYON">
+  <title>ARVYON — Automatización e inteligencia artificial para tu negocio</title>
+  <meta name="description" content="ARVYON es un estudio de IA y automatización. Conectamos tus herramientas y eliminamos las tareas manuales para que tu negocio trabaje mejor, ahorre tiempo y crezca.">
   <meta name="author" content="ARVYON">
   <meta name="robots" content="index, follow">
-  <meta property="og:title" content="ARVYON — AI & Automation Studio">
-  <meta property="og:description" content="Diseñamos sistemas inteligentes y automatizaciones que ayudan a tu negocio a trabajar mejor, ahorrar tiempo y crecer.">
+  <meta name="theme-color" content="#05060c">
+  <link rel="canonical" href="https://arvyon-website.vercel.app/">
+
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img/logo-arvyon.png">
-  <link rel="icon" type="image/png" href="assets/img/favicon-arvyon.png">
-  <title>ARVYON — AI & Automation Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="ARVYON">
+  <meta property="og:title" content="ARVYON — Menos tareas manuales. Más crecimiento.">
+  <meta property="og:description" content="Diseñamos sistemas inteligentes y automatizaciones que ayudan a tu negocio a trabajar mejor, ahorrar tiempo y crecer.">
+  <meta property="og:url" content="https://arvyon-website.vercel.app/">
+  <meta property="og:image" content="https://arvyon-website.vercel.app/assets/img/og-arvyon.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "ARVYON",
+    "description": "Estudio de inteligencia artificial y automatización para negocios.",
+    "url": "https://arvyon-website.vercel.app/",
+    "logo": "https://arvyon-website.vercel.app/assets/img/og-arvyon.png",
+    "email": "info@arvyon.com"
+  }
+  </script>
 </head>
 <body>
 
-  <!-- ========== CANVAS BACKGROUND ========== -->
-  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <!-- Iconos reutilizables -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.9A8 8 0 1 1 21 12Z"/></symbol>
+      <symbol id="i-form" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+      <symbol id="i-crm" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.4c1.9.8 3 2.7 3 5.6"/></symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="12" r="2.5"/><circle cx="5" cy="18" r="2.5"/><path d="M7.5 6H12a3 3 0 0 1 3 3v0M7.5 18H12a3 3 0 0 0 3-3v0M15 12h1.5"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    </defs>
+  </svg>
 
-  <!-- ========== HEADER ========== -->
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- ========== CABECERA ========== -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="#inicio" class="header__logo" aria-label="ARVYON — Inicio">
-        <img src="assets/img/logo-arvyon.png" alt="ARVYON AI & Automation Studio" class="header__logo-img">
+      <a href="#inicio" class="header__logo" aria-label="ARVYON, ir al inicio">
+        <img src="assets/img/logo-arvyon-wide.png" alt="ARVYON AI &amp; Automation Studio" width="875" height="152">
       </a>
-      <button class="header__menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
-        <span class="header__menu-bar"></span>
-        <span class="header__menu-bar"></span>
-        <span class="header__menu-bar"></span>
+      <button class="header__toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span>
       </button>
       <nav class="header__nav" id="mainNav" aria-label="Navegación principal">
-        <ul class="header__nav-list">
-          <li><a href="#inicio" class="header__nav-link">Inicio</a></li>
-          <li><a href="#servicios" class="header__nav-link">Servicios</a></li>
-          <li><a href="#soluciones" class="header__nav-link">Soluciones</a></li>
-          <li><a href="#proceso" class="header__nav-link">Proceso</a></li>
-          <li><a href="#sobre-nosotros" class="header__nav-link">Sobre nosotros</a></li>
-          <li><a href="#contacto" class="header__nav-link">Contacto</a></li>
+        <ul class="header__list">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#antes-despues">Antes y después</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#sobre-nosotros">Sobre nosotros</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
         </ul>
-        <a href="#contacto" class="btn btn--glow header__cta">Solicitar presupuesto</a>
+        <a href="#contacto" class="btn btn--primary btn--sm">Solicitar presupuesto</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="contenido">
+
     <!-- ========== HERO ========== -->
     <section class="hero" id="inicio">
-      <!-- Gradient orbs -->
-      <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
-      <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
-      <div class="hero__grid-overlay" aria-hidden="true"></div>
-
-      <div class="container hero__inner">
-        <div class="hero__content" data-reveal>
-          <div class="hero__badge" data-reveal data-delay="100">
-            <span class="hero__badge-dot"></span>
-            AI & Automation Studio
-          </div>
-          <h1 class="hero__title" data-reveal data-delay="200">
-            Menos tareas manuales.<br>
-            <span class="hero__title-accent">Más crecimiento.</span>
-          </h1>
-          <p class="hero__subtitle" data-reveal data-delay="300">Diseñamos sistemas inteligentes y automatizaciones que ayudan a tu negocio a trabajar mejor, ahorrar tiempo y crecer.</p>
-          <div class="hero__actions" data-reveal data-delay="400">
-            <a href="#soluciones" class="btn btn--glow">
-              <span>Descubrir soluciones</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-            <a href="#contacto" class="btn btn--glass">Solicitar presupuesto</a>
+      <div class="hero__blade" aria-hidden="true"></div>
+      <div class="container">
+        <h1 class="hero__title"><span>Menos tareas manuales.</span> <span>Más crecimiento.</span></h1>
+        <div class="hero__lower">
+          <p class="hero__lead">Diseñamos sistemas inteligentes y automatizaciones que ayudan a tu negocio a trabajar mejor, ahorrar tiempo y crecer.</p>
+          <div class="hero__actions">
+            <a href="#contacto" class="btn btn--primary">Solicitar presupuesto <svg class="i"><use href="#i-arrow"/></svg></a>
+            <a href="#antes-despues" class="btn btn--ghost">Ver la diferencia</a>
           </div>
         </div>
 
-        <div class="hero__visual" data-reveal data-delay="500" aria-hidden="true">
-          <div class="hero__visual-container" id="heroVisual">
-            <!-- Central hub -->
-            <div class="hub">
-              <div class="hub__core">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
-                </svg>
+        <!-- Demo en directo -->
+        <figure class="flow" id="flow" aria-label="Demostración de cómo ARVYON automatiza una solicitud, de principio a fin">
+          <div class="flow__head">
+            <span class="flow__live"><i></i> Ejemplo animado</span>
+            <span class="flow__hint">Así se ve una solicitud real convertida en trabajo hecho</span>
+          </div>
+
+          <div class="flow__stage" id="flowStage">
+            <svg class="flow__lines" id="flowLines" aria-hidden="true"></svg>
+
+            <div class="flow__col flow__col--in">
+              <p class="flow__label">Entra</p>
+              <ul class="flow__nodes">
+                <li class="node" data-in="0"><svg class="i"><use href="#i-mail"/></svg><span class="node__t">Correo</span><span class="node__s">Bandeja de entrada</span></li>
+                <li class="node" data-in="1"><svg class="i"><use href="#i-chat"/></svg><span class="node__t">WhatsApp</span><span class="node__s">Mensajes de clientes</span></li>
+                <li class="node" data-in="2"><svg class="i"><use href="#i-form"/></svg><span class="node__t">Formulario web</span><span class="node__s">Pedidos y consultas</span></li>
+              </ul>
+            </div>
+
+            <div class="flow__col flow__col--core">
+              <div class="engine" id="engine">
+                <div class="engine__ring" aria-hidden="true"></div>
+                <img class="engine__mark" src="assets/img/mark-arvyon.png" alt="" width="244" height="152">
+                <p class="engine__status" id="engineStatus">En espera</p>
               </div>
-              <div class="hub__ring hub__ring--1"></div>
-              <div class="hub__ring hub__ring--2"></div>
-              <div class="hub__ring hub__ring--3"></div>
             </div>
-            <!-- Floating nodes -->
-            <div class="float-node float-node--1">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-              <span>Datos</span>
-            </div>
-            <div class="float-node float-node--2">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4"/><path d="M12 19v4"/><path d="M4.22 4.22l2.83 2.83"/><path d="M16.95 16.95l2.83 2.83"/><path d="M1 12h4"/><path d="M19 12h4"/></svg>
-              <span>IA</span>
-            </div>
-            <div class="float-node float-node--3">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
-              <span>Auto</span>
-            </div>
-            <div class="float-node float-node--4">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-              <span>Output</span>
-            </div>
-            <!-- Connection lines (SVG) -->
-            <svg class="hub__connections" viewBox="0 0 400 400" fill="none">
-              <line x1="200" y1="200" x2="80" y2="80" stroke="url(#lineGrad)" stroke-width="1" opacity="0.4"/>
-              <line x1="200" y1="200" x2="320" y2="80" stroke="url(#lineGrad)" stroke-width="1" opacity="0.4"/>
-              <line x1="200" y1="200" x2="80" y2="320" stroke="url(#lineGrad)" stroke-width="1" opacity="0.4"/>
-              <line x1="200" y1="200" x2="320" y2="320" stroke="url(#lineGrad)" stroke-width="1" opacity="0.4"/>
-              <defs>
-                <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#176BFF"/>
-                  <stop offset="100%" stop-color="#713CFF"/>
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-        </div>
-      </div>
 
-      <!-- Scroll indicator -->
-      <div class="hero__scroll" data-reveal data-delay="800">
-        <div class="hero__scroll-line"></div>
+            <div class="flow__col flow__col--out">
+              <p class="flow__label">Sale</p>
+              <ul class="flow__nodes">
+                <li class="node node--out" data-out="0"><svg class="i"><use href="#i-crm"/></svg><span class="node__t">CRM</span><span class="node__s">Contactos y oportunidades</span></li>
+                <li class="node node--out" data-out="1"><svg class="i"><use href="#i-receipt"/></svg><span class="node__t">Facturación</span><span class="node__s">Facturas y presupuestos</span></li>
+                <li class="node node--out" data-out="2"><svg class="i"><use href="#i-calendar"/></svg><span class="node__t">Agenda</span><span class="node__s">Citas y recordatorios</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <ol class="flow__log" id="flowLog" aria-live="off"></ol>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========== CONECTA ========== -->
+    <section class="stack" aria-label="Herramientas que conectamos">
+      <div class="container stack__inner">
+        <p class="stack__title">Trabajamos con lo que ya usas</p>
+        <ul class="stack__list">
+          <li>Correo</li>
+          <li>WhatsApp</li>
+          <li>CRM</li>
+          <li>Hojas de cálculo</li>
+          <li>Facturación</li>
+          <li>Calendario</li>
+          <li>Tienda online</li>
+          <li>Almacenamiento</li>
+        </ul>
       </div>
     </section>
 
     <!-- ========== SERVICIOS ========== -->
     <section class="services" id="servicios">
       <div class="container">
-        <div class="section-header" data-reveal>
-          <span class="section-label">Servicios</span>
-          <h2 class="section-title">Lo que hacemos</h2>
-          <p class="section-desc">Soluciones tecnológicas diseñadas para transformar la forma en que trabaja tu negocio.</p>
+        <div class="head">
+          <h2 class="head__title">Lo que podemos quitarte de encima</h2>
+          <p class="head__desc">Soluciones tecnológicas diseñadas para transformar la forma en que trabaja tu negocio. Cada una, con un resultado que se nota desde la primera semana de uso.</p>
         </div>
-        <div class="services__grid">
-          <article class="glass-card" data-reveal data-delay="100">
-            <div class="glass-card__glow glass-card__glow--blue"></div>
-            <div class="glass-card__icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>
-              </svg>
-            </div>
-            <h3 class="glass-card__title">Automatización de procesos</h3>
-            <p class="glass-card__desc">Automatizamos tareas repetitivas y conectamos herramientas para mejorar la eficiencia de los negocios.</p>
-            <a href="#contacto" class="glass-card__link">
-              Conocer más
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-          </article>
 
-          <article class="glass-card" data-reveal data-delay="200">
-            <div class="glass-card__glow glass-card__glow--violet"></div>
-            <div class="glass-card__icon glass-card__icon--violet">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"/><path d="M12 1v4"/><path d="M12 19v4"/><path d="M4.22 4.22l2.83 2.83"/><path d="M16.95 16.95l2.83 2.83"/><path d="M1 12h4"/><path d="M19 12h4"/><path d="M4.22 19.78l2.83-2.83"/><path d="M16.95 7.05l2.83-2.83"/>
-              </svg>
+        <ul class="svc">
+          <li class="svc__row">
+            <div class="svc__name">
+              <svg class="i i--lg"><use href="#i-flow"/></svg>
+              <h3>Automatización de procesos</h3>
             </div>
-            <h3 class="glass-card__title">Soluciones con IA</h3>
-            <p class="glass-card__desc">Integramos inteligencia artificial en procesos empresariales para agilizar tareas y gestionar información.</p>
-            <a href="#contacto" class="glass-card__link">
-              Conocer más
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-          </article>
-
-          <article class="glass-card" data-reveal data-delay="300">
-            <div class="glass-card__glow glass-card__glow--blue"></div>
-            <div class="glass-card__icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-              </svg>
+            <div class="svc__body">
+              <p>Automatizamos tareas repetitivas y conectamos herramientas para mejorar la eficiencia de los negocios.</p>
+              <p class="svc__example"><strong>Por ejemplo:</strong> cada factura que llega por correo se archiva y se anota sola en tu hoja de gastos.</p>
             </div>
-            <h3 class="glass-card__title">Gestión de clientes</h3>
-            <p class="glass-card__desc">Creamos sistemas para organizar solicitudes, contactos y oportunidades comerciales.</p>
-            <a href="#contacto" class="glass-card__link">
-              Conocer más
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-          </article>
-
-          <article class="glass-card" data-reveal data-delay="400">
-            <div class="glass-card__glow glass-card__glow--violet"></div>
-            <div class="glass-card__icon glass-card__icon--violet">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M7 8h2m2 0h2m2 0h2"/>
-              </svg>
+            <a class="svc__link" href="#contacto" data-service="automatizacion">Hablar de esto <svg class="i"><use href="#i-arrow"/></svg></a>
+          </li>
+          <li class="svc__row">
+            <div class="svc__name">
+              <svg class="i i--lg"><use href="#i-spark"/></svg>
+              <h3>Soluciones con IA</h3>
             </div>
-            <h3 class="glass-card__title">Integraciones digitales</h3>
-            <p class="glass-card__desc">Conectamos diferentes plataformas y aplicaciones para centralizar procesos.</p>
-            <a href="#contacto" class="glass-card__link">
-              Conocer más
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-          </article>
-        </div>
+            <div class="svc__body">
+              <p>Integramos inteligencia artificial en procesos empresariales para agilizar tareas y gestionar información.</p>
+              <p class="svc__example"><strong>Por ejemplo:</strong> un asistente lee las consultas de tus clientes, las clasifica y deja la respuesta preparada para que solo la apruebes.</p>
+            </div>
+            <a class="svc__link" href="#contacto" data-service="ia">Hablar de esto <svg class="i"><use href="#i-arrow"/></svg></a>
+          </li>
+          <li class="svc__row">
+            <div class="svc__name">
+              <svg class="i i--lg"><use href="#i-crm"/></svg>
+              <h3>Gestión de clientes</h3>
+            </div>
+            <div class="svc__body">
+              <p>Creamos sistemas para organizar solicitudes, contactos y oportunidades comerciales.</p>
+              <p class="svc__example"><strong>Por ejemplo:</strong> cada solicitud entra a un único panel, con responsable y siguiente paso. Nada se pierde en el correo.</p>
+            </div>
+            <a class="svc__link" href="#contacto" data-service="gestion">Hablar de esto <svg class="i"><use href="#i-arrow"/></svg></a>
+          </li>
+          <li class="svc__row">
+            <div class="svc__name">
+              <svg class="i i--lg"><use href="#i-link"/></svg>
+              <h3>Integraciones digitales</h3>
+            </div>
+            <div class="svc__body">
+              <p>Conectamos diferentes plataformas y aplicaciones para centralizar procesos.</p>
+              <p class="svc__example"><strong>Por ejemplo:</strong> tu tienda, tu facturación y tu agenda dejan de ser islas y comparten los mismos datos.</p>
+            </div>
+            <a class="svc__link" href="#contacto" data-service="integraciones">Hablar de esto <svg class="i"><use href="#i-arrow"/></svg></a>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- ========== SOLUCIONES / BENEFICIOS ========== -->
-    <section class="benefits" id="soluciones">
+    <!-- ========== ANTES Y DESPUÉS ========== -->
+    <section class="compare" id="antes-despues">
       <div class="container">
-        <div class="section-header" data-reveal>
-          <span class="section-label">Soluciones</span>
-          <h2 class="section-title">Tu negocio puede funcionar mejor.</h2>
-          <p class="section-desc">Cada solución que diseñamos está pensada para generar un impacto real en tu negocio.</p>
+        <div class="head">
+          <h2 class="head__title">Un lunes cualquiera en tu negocio</h2>
+          <p class="head__desc">Cambia el interruptor y compara cómo se resuelven las mismas cinco tareas, con y sin automatización.</p>
         </div>
-        <div class="benefits__grid">
-          <div class="benefit-card" data-reveal data-delay="100">
-            <div class="benefit-card__icon-wrap">
-              <div class="benefit-card__icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              </div>
-            </div>
-            <h3 class="benefit-card__title">Ahorra tiempo</h3>
-            <p class="benefit-card__desc">Elimina tareas manuales y dedica tu tiempo a lo que realmente importa para tu negocio.</p>
-          </div>
-          <div class="benefit-card" data-reveal data-delay="200">
-            <div class="benefit-card__icon-wrap">
-              <div class="benefit-card__icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-              </div>
-            </div>
-            <h3 class="benefit-card__title">Reduce tareas repetitivas</h3>
-            <p class="benefit-card__desc">Automatiza los procesos recurrentes que consumen recursos de tu equipo cada día.</p>
-          </div>
-          <div class="benefit-card" data-reveal data-delay="300">
-            <div class="benefit-card__icon-wrap">
-              <div class="benefit-card__icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-              </div>
-            </div>
-            <h3 class="benefit-card__title">Mejora la organización</h3>
-            <p class="benefit-card__desc">Centraliza información y procesos en un sistema ordenado y accesible.</p>
-          </div>
-          <div class="benefit-card" data-reveal data-delay="400">
-            <div class="benefit-card__icon-wrap">
-              <div class="benefit-card__icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-              </div>
-            </div>
-            <h3 class="benefit-card__title">Optimiza procesos</h3>
-            <p class="benefit-card__desc">Conecta herramientas y flujos de trabajo para que tu negocio funcione de manera fluida.</p>
-          </div>
+
+        <div class="switch" role="group" aria-label="Elegir situación">
+          <button class="switch__btn is-on" type="button" data-mode="manual" aria-pressed="true">Sin automatizar</button>
+          <button class="switch__btn" type="button" data-mode="auto" aria-pressed="false">Con ARVYON</button>
         </div>
+
+        <ul class="cmp" id="cmp" data-mode="manual">
+          <li class="cmp__row">
+            <h3 class="cmp__task">Consultas de clientes</h3>
+            <div class="cmp__cell cmp__cell--manual"><span class="chip chip--manual">A mano</span><p>Alguien lee cada correo y cada WhatsApp y decide qué hacer con él.</p></div>
+            <div class="cmp__cell cmp__cell--auto"><span class="chip chip--auto">Automático</span><p>La IA las clasifica, responde las sencillas y te avisa de las importantes.</p></div>
+          </li>
+          <li class="cmp__row">
+            <h3 class="cmp__task">Datos entre programas</h3>
+            <div class="cmp__cell cmp__cell--manual"><span class="chip chip--manual">A mano</span><p>Copiar y pegar del correo al Excel y del Excel al CRM.</p></div>
+            <div class="cmp__cell cmp__cell--auto"><span class="chip chip--auto">Automático</span><p>El dato se escribe una sola vez y llega a todos los sistemas.</p></div>
+          </li>
+          <li class="cmp__row">
+            <h3 class="cmp__task">Facturas y presupuestos</h3>
+            <div class="cmp__cell cmp__cell--manual"><span class="chip chip--manual">A mano</span><p>Se preparan uno a uno, con el riesgo de equivocarse al teclear.</p></div>
+            <div class="cmp__cell cmp__cell--auto"><span class="chip chip--auto">Automático</span><p>Se generan y se envían solos en cuanto se cierra el pedido.</p></div>
+          </li>
+          <li class="cmp__row">
+            <h3 class="cmp__task">Seguimiento comercial</h3>
+            <div class="cmp__cell cmp__cell--manual"><span class="chip chip--manual">A mano</span><p>Depende de que alguien se acuerde de volver a escribir.</p></div>
+            <div class="cmp__cell cmp__cell--auto"><span class="chip chip--auto">Automático</span><p>Un recordatorio sale en el momento justo, sin que nadie lo apunte.</p></div>
+          </li>
+          <li class="cmp__row">
+            <h3 class="cmp__task">Informes</h3>
+            <div class="cmp__cell cmp__cell--manual"><span class="chip chip--manual">A mano</span><p>Cada viernes, horas montando una hoja con datos de tres sitios.</p></div>
+            <div class="cmp__cell cmp__cell--auto"><span class="chip chip--auto">Automático</span><p>El informe se actualiza solo y te espera el lunes por la mañana.</p></div>
+          </li>
+        </ul>
+        <p class="cmp__note">Ejemplo ilustrativo. En el análisis inicial identificamos qué tareas concretas de tu negocio merece la pena automatizar primero.</p>
       </div>
     </section>
 
     <!-- ========== PROCESO ========== -->
     <section class="process" id="proceso">
       <div class="container">
-        <div class="section-header" data-reveal>
-          <span class="section-label">Proceso</span>
-          <h2 class="section-title">De la idea a la automatización.</h2>
-          <p class="section-desc">Un método claro y eficiente para transformar tus procesos.</p>
+        <div class="head">
+          <h2 class="head__title">De la idea a la automatización</h2>
+          <p class="head__desc">Un método claro y eficiente para transformar tus procesos. En cada fase sabes qué recibes.</p>
         </div>
-        <div class="process__timeline">
-          <div class="process__line" aria-hidden="true">
-            <div class="process__line-fill" id="processLineFill"></div>
-          </div>
-          <div class="process-step" data-reveal data-delay="100">
-            <div class="process-step__marker">
-              <span class="process-step__number">01</span>
-            </div>
-            <div class="process-step__card">
-              <h3 class="process-step__title">Análisis</h3>
-              <p class="process-step__desc">Estudiamos las necesidades y los procesos del negocio.</p>
-            </div>
-          </div>
-          <div class="process-step" data-reveal data-delay="200">
-            <div class="process-step__marker process-step__marker--violet">
-              <span class="process-step__number">02</span>
-            </div>
-            <div class="process-step__card">
-              <h3 class="process-step__title">Estrategia</h3>
-              <p class="process-step__desc">Diseñamos una solución adaptada a sus necesidades.</p>
-            </div>
-          </div>
-          <div class="process-step" data-reveal data-delay="300">
-            <div class="process-step__marker">
-              <span class="process-step__number">03</span>
-            </div>
-            <div class="process-step__card">
-              <h3 class="process-step__title">Desarrollo</h3>
-              <p class="process-step__desc">Construimos, integramos y probamos la automatización.</p>
-            </div>
-          </div>
-          <div class="process-step" data-reveal data-delay="400">
-            <div class="process-step__marker process-step__marker--violet">
-              <span class="process-step__number">04</span>
-            </div>
-            <div class="process-step__card">
-              <h3 class="process-step__title">Implementación</h3>
-              <p class="process-step__desc">Entregamos el sistema y ofrecemos soporte.</p>
-            </div>
-          </div>
-        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__n" aria-hidden="true">1</span>
+            <h3 class="step__t">Análisis</h3>
+            <p class="step__d">Estudiamos las necesidades y los procesos del negocio.</p>
+            <p class="step__out"><strong>Recibes</strong> un mapa de tus procesos y de dónde se pierde el tiempo.</p>
+          </li>
+          <li class="step">
+            <span class="step__n" aria-hidden="true">2</span>
+            <h3 class="step__t">Estrategia</h3>
+            <p class="step__d">Diseñamos una solución adaptada a sus necesidades.</p>
+            <p class="step__out"><strong>Recibes</strong> un plan con prioridades, herramientas y plazos.</p>
+          </li>
+          <li class="step">
+            <span class="step__n" aria-hidden="true">3</span>
+            <h3 class="step__t">Desarrollo</h3>
+            <p class="step__d">Construimos, integramos y probamos la automatización.</p>
+            <p class="step__out"><strong>Recibes</strong> la automatización funcionando, probada con tus datos.</p>
+          </li>
+          <li class="step">
+            <span class="step__n" aria-hidden="true">4</span>
+            <h3 class="step__t">Implementación</h3>
+            <p class="step__d">Entregamos el sistema y ofrecemos soporte.</p>
+            <p class="step__out"><strong>Recibes</strong> el sistema en marcha, explicado y con soporte continuo.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- ========== SOBRE NOSOTROS ========== -->
     <section class="about" id="sobre-nosotros">
-      <div class="container">
-        <div class="about__inner">
-          <div class="about__content" data-reveal>
-            <span class="section-label">Sobre ARVYON</span>
-            <h2 class="section-title">Tecnología que trabaja contigo.</h2>
-            <p class="about__text">En ARVYON creemos que la tecnología debe simplificar el trabajo, no complicarlo. Creamos soluciones digitales que permiten a los negocios aprovechar la automatización y la inteligencia artificial de forma práctica, eficiente y accesible.</p>
-            <div class="about__features">
-              <div class="about__feature">
-                <div class="about__feature-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                </div>
-                <span>Soluciones a medida</span>
-              </div>
-              <div class="about__feature">
-                <div class="about__feature-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                </div>
-                <span>Tecnología accesible</span>
-              </div>
-              <div class="about__feature">
-                <div class="about__feature-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                </div>
-                <span>Soporte continuo</span>
-              </div>
-            </div>
-            <a href="#contacto" class="btn btn--glow">Hablemos</a>
-          </div>
-          <div class="about__visual" data-reveal data-delay="200" aria-hidden="true">
-            <div class="about__graphic">
-              <div class="about__graphic-grid">
-                <div class="about__cell about__cell--glow"></div>
-                <div class="about__cell"></div>
-                <div class="about__cell about__cell--glow-v"></div>
-                <div class="about__cell about__cell--glow-v"></div>
-                <div class="about__cell about__cell--glow"></div>
-                <div class="about__cell"></div>
-                <div class="about__cell"></div>
-                <div class="about__cell about__cell--glow"></div>
-                <div class="about__cell about__cell--glow-v"></div>
-              </div>
-            </div>
-          </div>
+      <div class="container about__inner">
+        <div class="about__lead">
+          <h2 class="about__title">La tecnología debe simplificar el trabajo, no complicarlo.</h2>
+          <p class="about__text">En ARVYON creamos soluciones digitales que permiten a los negocios aprovechar la automatización y la inteligencia artificial de forma práctica, eficiente y accesible.</p>
+          <a href="#contacto" class="btn btn--primary">Hablemos de tu negocio <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+        <ul class="about__list">
+          <li>
+            <h3>Soluciones a medida</h3>
+            <p>Partimos de cómo trabajas hoy, no de una plantilla. Cada sistema se diseña para tu negocio.</p>
+          </li>
+          <li>
+            <h3>Tecnología accesible</h3>
+            <p>Te explicamos cada paso en lenguaje claro. No hace falta saber de IA para beneficiarte de ella.</p>
+          </li>
+          <li>
+            <h3>Soporte continuo</h3>
+            <p>La entrega no es el final. Seguimos a tu lado para ajustar y ampliar lo que construimos.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== PREGUNTAS ========== -->
+    <section class="faq" id="preguntas">
+      <div class="container faq__inner">
+        <div class="head head--side">
+          <h2 class="head__title">Preguntas frecuentes</h2>
+          <p class="head__desc">¿Tienes otra duda? Escríbenos a <a class="link" href="mailto:info@arvyon.com">info@arvyon.com</a>.</p>
+        </div>
+        <div class="faq__list">
+          <details class="qa">
+            <summary>¿Tengo que cambiar las herramientas que uso?<svg class="i"><use href="#i-plus"/></svg></summary>
+            <p>No necesariamente. Partimos de lo que ya usas y lo conectamos. Solo recomendamos cambiar algo cuando de verdad os frena.</p>
+          </details>
+          <details class="qa">
+            <summary>¿Cuánto tarda y cuánto cuesta?<svg class="i"><use href="#i-plus"/></svg></summary>
+            <p>Depende del alcance. Después del análisis te presentamos un plan con plazos y presupuesto, antes de construir nada.</p>
+          </details>
+          <details class="qa">
+            <summary>¿Necesito saber de tecnología?<svg class="i"><use href="#i-plus"/></svg></summary>
+            <p>No. Te lo explicamos en lenguaje claro y entregamos el sistema listo para usar.</p>
+          </details>
+          <details class="qa">
+            <summary>¿Qué pasa con los datos de mi negocio?<svg class="i"><use href="#i-plus"/></svg></summary>
+            <p>Trabajamos solo sobre los procesos acordados y te explicamos qué información pasa por cada herramienta.</p>
+          </details>
+          <details class="qa">
+            <summary>¿Qué ocurre después de la entrega?<svg class="i"><use href="#i-plus"/></svg></summary>
+            <p>Seguimos contigo. Ofrecemos soporte continuo para corregir, ajustar y ampliar lo que hemos construido.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -354,117 +356,82 @@
     <!-- ========== CONTACTO ========== -->
     <section class="contact" id="contacto">
       <div class="container">
-        <div class="contact__inner">
-          <div class="contact__info" data-reveal>
-            <span class="section-label">Contacto</span>
-            <h2 class="section-title">Cuéntanos qué necesitas.</h2>
+        <div class="contact__panel">
+          <div class="contact__info">
+            <h2 class="contact__title">Cuéntanos qué necesitas.</h2>
             <p class="contact__desc">Completa el formulario y nos pondremos en contacto contigo para analizar tu proyecto y encontrar la mejor solución.</p>
-            <div class="contact__details">
-              <div class="contact__detail-item">
-                <div class="contact__detail-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                </div>
-                <span>info@arvyon.com</span>
+            <a class="contact__mail" href="mailto:info@arvyon.com"><svg class="i"><use href="#i-mail"/></svg> info@arvyon.com</a>
+          </div>
+
+          <form class="form" id="contactForm" novalidate>
+            <div class="form__row">
+              <div class="field">
+                <label for="nombre">Nombre <span aria-hidden="true">*</span></label>
+                <input type="text" id="nombre" name="nombre" required autocomplete="name" placeholder="Tu nombre" aria-describedby="nombreError">
+                <span class="field__error" id="nombreError" role="alert">Introduce tu nombre.</span>
+              </div>
+              <div class="field">
+                <label for="empresa">Empresa</label>
+                <input type="text" id="empresa" name="empresa" autocomplete="organization" placeholder="Nombre de tu empresa">
               </div>
             </div>
-          </div>
-          <div class="contact__form-wrapper" data-reveal data-delay="200">
-            <form class="contact-form" id="contactForm" novalidate>
-              <div class="contact-form__row">
-                <div class="contact-form__group">
-                  <label for="nombre" class="contact-form__label">Nombre <span>*</span></label>
-                  <input type="text" id="nombre" name="nombre" class="contact-form__input" required autocomplete="name" placeholder="Tu nombre">
-                  <span class="contact-form__error" id="nombreError">Por favor, introduce tu nombre.</span>
-                </div>
-                <div class="contact-form__group">
-                  <label for="empresa" class="contact-form__label">Empresa</label>
-                  <input type="text" id="empresa" name="empresa" class="contact-form__input" autocomplete="organization" placeholder="Nombre de tu empresa">
-                </div>
+            <div class="form__row">
+              <div class="field">
+                <label for="email">Correo electrónico <span aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" required autocomplete="email" placeholder="tu@correo.com" aria-describedby="emailError">
+                <span class="field__error" id="emailError" role="alert">Introduce un correo electrónico válido.</span>
               </div>
-              <div class="contact-form__row">
-                <div class="contact-form__group">
-                  <label for="email" class="contact-form__label">Correo electrónico <span>*</span></label>
-                  <input type="email" id="email" name="email" class="contact-form__input" required autocomplete="email" placeholder="tu@correo.com">
-                  <span class="contact-form__error" id="emailError">Introduce un correo electrónico válido.</span>
-                </div>
-                <div class="contact-form__group">
-                  <label for="servicio" class="contact-form__label">Servicio de interés</label>
-                  <select id="servicio" name="servicio" class="contact-form__input contact-form__select">
-                    <option value="" disabled selected>Selecciona un servicio</option>
-                    <option value="automatizacion">Automatización de procesos</option>
-                    <option value="ia">Soluciones con IA</option>
-                    <option value="gestion">Gestión de clientes</option>
-                    <option value="integraciones">Integraciones digitales</option>
-                    <option value="otro">Otro</option>
-                  </select>
-                </div>
+              <div class="field">
+                <label for="servicio">Servicio de interés</label>
+                <select id="servicio" name="servicio">
+                  <option value="" selected>Selecciona un servicio</option>
+                  <option value="Automatización de procesos">Automatización de procesos</option>
+                  <option value="Soluciones con IA">Soluciones con IA</option>
+                  <option value="Gestión de clientes">Gestión de clientes</option>
+                  <option value="Integraciones digitales">Integraciones digitales</option>
+                  <option value="Otro">Otro</option>
+                </select>
               </div>
-              <div class="contact-form__group contact-form__group--full">
-                <label for="mensaje" class="contact-form__label">Descripción del proyecto</label>
-                <textarea id="mensaje" name="mensaje" class="contact-form__input contact-form__textarea" rows="4" placeholder="Cuéntanos brevemente qué necesitas..."></textarea>
-              </div>
-              <div class="contact-form__group contact-form__group--full">
-                <button type="submit" class="btn btn--glow btn--full" id="submitBtn">
-                  <span class="btn__text">Enviar solicitud</span>
-                  <span class="btn__loader" aria-hidden="true"></span>
-                </button>
-              </div>
-              <div class="contact-form__success" id="formSuccess" role="alert">
-                <div class="contact-form__success-icon">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                </div>
-                <p><strong>Solicitud enviada correctamente.</strong><br>Nos pondremos en contacto contigo pronto.</p>
-              </div>
-            </form>
-          </div>
+            </div>
+            <div class="field">
+              <label for="mensaje">Descripción del proyecto</label>
+              <textarea id="mensaje" name="mensaje" rows="4" placeholder="¿Qué tarea te gustaría dejar de hacer a mano?"></textarea>
+            </div>
+            <!-- Campo trampa para spam: los usuarios no lo ven -->
+            <div class="form__trap" aria-hidden="true"><label>No rellenar <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+
+            <button type="submit" class="btn btn--primary btn--full" id="submitBtn">
+              <span class="btn__text">Enviar solicitud</span>
+            </button>
+            <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ========== FOOTER ========== -->
+  <!-- ========== PIE ========== -->
   <footer class="footer">
     <div class="container">
       <div class="footer__top">
         <div class="footer__brand">
-          <img src="assets/img/logo-arvyon.png" alt="ARVYON" class="footer__logo">
-          <p class="footer__tagline">AI & Automation Studio</p>
+          <img src="assets/img/logo-arvyon-wide.png" alt="ARVYON AI &amp; Automation Studio" width="875" height="152" loading="lazy">
+          <p>Menos tareas manuales. Más crecimiento.</p>
         </div>
-        <div class="footer__columns">
-          <div class="footer__col">
-            <h4 class="footer__col-title">Navegación</h4>
-            <ul class="footer__list">
-              <li><a href="#inicio" class="footer__link">Inicio</a></li>
-              <li><a href="#servicios" class="footer__link">Servicios</a></li>
-              <li><a href="#soluciones" class="footer__link">Soluciones</a></li>
-              <li><a href="#proceso" class="footer__link">Proceso</a></li>
-              <li><a href="#sobre-nosotros" class="footer__link">Sobre nosotros</a></li>
-            </ul>
-          </div>
-          <div class="footer__col">
-            <h4 class="footer__col-title">Servicios</h4>
-            <ul class="footer__list">
-              <li><a href="#servicios" class="footer__link">Automatización</a></li>
-              <li><a href="#servicios" class="footer__link">Soluciones con IA</a></li>
-              <li><a href="#servicios" class="footer__link">Gestión de clientes</a></li>
-              <li><a href="#servicios" class="footer__link">Integraciones</a></li>
-            </ul>
-          </div>
-          <div class="footer__col">
-            <h4 class="footer__col-title">Contacto</h4>
-            <ul class="footer__list">
-              <li><a href="#contacto" class="footer__link">Solicitar presupuesto</a></li>
-              <li><span class="footer__link footer__link--static">info@arvyon.com</span></li>
-            </ul>
-          </div>
-        </div>
+        <nav class="footer__nav" aria-label="Pie de página">
+          <ul>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#antes-despues">Antes y después</a></li>
+            <li><a href="#proceso">Proceso</a></li>
+            <li><a href="#sobre-nosotros">Sobre nosotros</a></li>
+            <li><a href="#preguntas">Preguntas</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
       </div>
       <div class="footer__bottom">
-        <p class="footer__copy">&copy; 2026 ARVYON. Todos los derechos reservados.</p>
-        <div class="footer__legal">
-          <a href="#" class="footer__legal-link">Política de privacidad</a>
-          <a href="#" class="footer__legal-link">Aviso legal</a>
-        </div>
+        <p>&copy; 2026 ARVYON. Todos los derechos reservados.</p>
+        <p class="footer__legal"><a href="#">Política de privacidad</a><a href="#">Aviso legal</a></p>
       </div>
     </div>
   </footer>
