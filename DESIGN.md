@@ -224,9 +224,9 @@ Ambas se sirven desde `assets/fonts` como WOFF2 variables completos (sin recorta
 
 Contenedor de 1280 px con márgenes laterales de clamp(20 px, 4 vw, 48 px). Retícula de 12 columnas implícita; las secciones la rompen a propósito con columnas asimétricas (5/7, 4/8) y solapes. Espaciado en base 4: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128. Separación vertical de sección: clamp(88 px, 11 vw, 168 px); siempre más aire encima de un título que debajo.
 
-Cada sección tiene una composición distinta: escena a todo el ancho (portada), índice con vista previa (servicios), escenario fijo con pasos que avanzan al bajar (cómo funciona), filas con palanca sobre campo azul (antes y después), escalera ascendente siguiendo el ángulo del filo (proceso), declaración tipográfica con hueco fotográfico (sobre nosotros), dos columnas con título fijo (preguntas) y formulario como panel de entrada (contacto).
+Cada sección tiene una composición distinta: escena a todo el ancho (portada), índice con vista previa (servicios), escenario fijo con pasos que avanzan al bajar (cómo funciona), filas con palanca sobre campo azul (antes y después), escalera ascendente siguiendo el ángulo del filo (proceso), declaración tipográfica con hueco fotográfico (sobre nosotros), dos columnas con título fijo (preguntas) y formulario como panel de entrada (contacto). El pie es una firma sobria sobre tinta: logotipo completo, índice de la página que arranca a la altura del panel del formulario y letra pequeña. Las páginas legales son documentos sobre cal, con el título fijo a la izquierda y el texto a 66 caracteres de ancho; los datos pendientes del titular siguen en amarillo.
 
-Puntos de corte: 1180 px (menú completo), 1024 px (la escalera del proceso pasa a lista vertical), 960 px (columnas a una), 640 px (móvil). Todo se prueba de 360 a 1920 px y en horizontal en móvil.
+Puntos de corte: 1180 px (menú completo), 1024 px (la escalera del proceso pasa a lista vertical), 960 px (columnas a una), 768 px (firma e índice del pie lado a lado), 640 px (móvil). Todo se prueba de 360 a 1920 px y en horizontal en móvil.
 
 ## Elevation & Depth
 
