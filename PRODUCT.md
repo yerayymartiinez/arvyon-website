@@ -24,7 +24,7 @@ Trabajo a medida sobre las herramientas que el cliente ya tiene (no le obliga a 
 
 ## Operating Context
 
-Web corporativa en español de España, con tuteo. El contacto llega por el formulario (función `api/contact.js`, que reenvía por Gmail) o por correo a info@arvyon.com.
+Web corporativa en español de España, con tuteo. El contacto llega por el formulario (función `api/contact.js`, que reenvía por Gmail) o por correo a info.arvyon@gmail.com.
 
 ## Capabilities and Constraints
 

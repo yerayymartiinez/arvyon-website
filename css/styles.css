@@ -1869,6 +1869,9 @@ html.is-locked { overflow: hidden; }
   text-decoration-thickness: 1px;
   text-underline-offset: .3em;
 }
+/* El texto va en su propio span: en un contenedor flex, el <wbr> suelto sería otro
+   elemento de la fila y partiría el correo con huecos */
+.contact__mail span { min-width: 0; }
 .contact__mail .i { color: var(--texto-3); }
 .contact__mail:hover { text-decoration-color: var(--azul-claro); }
 

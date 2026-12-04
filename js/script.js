@@ -451,7 +451,7 @@
      el programa de correo del visitante con el mensaje ya redactado.
      ========================================================== */
   var FORM_ENDPOINT = '/api/contact';
-  var CONTACT_EMAIL = 'info@arvyon.com';
+  var CONTACT_EMAIL = 'info.arvyon@gmail.com';
 
   (function contactForm() {
     var form = $('#contactForm');
