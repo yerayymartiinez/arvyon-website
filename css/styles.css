@@ -1733,7 +1733,7 @@ html.is-locked { overflow: hidden; }
   }
 }
 
-/* ---------- Sobre nosotros: declaración y hueco fotográfico ---------- */
+/* ---------- Sobre nosotros: declaración e ilustración ---------- */
 .about__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s7) var(--s8); }
 .about__title {
   max-width: 15em;
@@ -1758,24 +1758,50 @@ html.is-locked { overflow: hidden; }
 }
 .about__list p { max-width: 52ch; color: var(--texto-2); font-size: var(--fs-small); }
 
-/* Hueco para la fotografía del equipo: visible y rotulado como tal */
-.photo-slot {
-  display: grid;
-  place-items: center;
+/* Ilustración: el trabajo a mano da vueltas (ámbar), el filo lo corta y al otro
+   lado queda un solo recorrido. Es el título de la sección dibujado. */
+.about__visual { display: grid; gap: var(--s3); align-content: start; }
+.knot {
+  display: block;
+  width: 100%;
+  height: auto;
   aspect-ratio: 3 / 2;
-  padding: var(--s6);
-  border: 1px dashed rgba(255, 255, 255, .3);
+  overflow: hidden;
+  border-radius: var(--r-xs);
   background: var(--tinta-2);
-  text-align: center;
+  box-shadow: inset 0 0 0 1px var(--linea);
 }
-.photo-slot figcaption { display: grid; gap: 6px; max-width: 26em; color: var(--texto-3); font-size: var(--fs-small); }
-.photo-slot figcaption b { color: var(--texto-2); }
+.knot__mess {
+  fill: none;
+  stroke: var(--ambar);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.knot__line {
+  fill: none;
+  stroke: var(--papel);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.knot__end { fill: var(--azul); }
+.knot__check {
+  fill: none;
+  stroke: var(--papel);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.about__visual figcaption { max-width: 46ch; color: var(--texto-3); font-size: var(--fs-small); text-wrap: pretty; }
 
 @media (min-width: 60rem) {
   .about__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 6vw, 112px); }
   .about__title { grid-column: 1 / -1; }
   .about__body { grid-column: 1; grid-row: 2; }
-  .about__photo { grid-column: 2; grid-row: 2; margin-top: var(--s8); }
+  .about__visual { grid-column: 2; grid-row: 2; margin-top: var(--s8); }
 }
 
 /* ---------- Preguntas: título fijo y respuestas ---------- */
@@ -2175,6 +2201,15 @@ html.is-locked { overflow: hidden; }
   body, .sec--cal, .cmp-sec, .legal { background-image: none; }
   /* Los marcos de las ventanas son sombras y el sistema las quita: contorno propio */
   .win, .chat, .read, .cal-mini { outline: 1px solid CanvasText; outline-offset: -1px; }
+  /* Ilustración de «Nosotros»: el enredo pasa a gris y la línea limpia al color del texto,
+     para que la diferencia entre antes y después no dependa del ámbar */
+  /* El SVG no recibe los colores del sistema por sí solo (el navegador lo trata como
+     forced-color-adjust: preserve-parent-color), así que el fondo se fija aquí */
+  .knot { background: Canvas; box-shadow: none; outline: 1px solid CanvasText; outline-offset: -1px; }
+  .knot__mess { stroke: GrayText; }
+  .knot__line { stroke: CanvasText; }
+  .knot__end { fill: Highlight; }
+  .knot__check { stroke: HighlightText; }
 }
 
 /* ---------- Movimiento reducido ---------- */

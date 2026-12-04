@@ -135,7 +135,7 @@ El rediseño está en la rama `redesign-web`, sin fusionar con `main` y sin publ
 
 - **Dirección y sistema.** `DESIGN.md` con los tokens y las reglas; tipografías nuevas autoalojadas (Zalando Sans Expanded para titulares, Funnel Sans para texto) con respaldos de métricas ajustadas, para que la carga no mueva la página.
 - **Fase A, portada.** El titular a escala de cartel y una escena con interfaces dibujadas: tres solicitudes (correo, WhatsApp, formulario) entran, la IA las lee y el filo de la marca las tacha mientras aparecen resueltas en agenda, CRM y facturación. Se puede pausar y, con movimiento reducido, queda en su estado final.
-- **Fase B, resto de secciones.** Una composición distinta en cada una sobre tres suelos (tinta, cal y campo azul): índice de servicios con interfaz de ejemplo, recorrido de «Cómo funciona» ligado al scroll, palanca de «Antes y después» que tacha lo manual, escalera del proceso, declaración de «Nosotros» con hueco para la foto, preguntas y contacto. El formulario conserva ids, campos, casilla, campo trampa y envío a `/api/contact`.
+- **Fase B, resto de secciones.** Una composición distinta en cada una sobre tres suelos (tinta, cal y campo azul): índice de servicios con interfaz de ejemplo, recorrido de «Cómo funciona» ligado al scroll, palanca de «Antes y después» que tacha lo manual, escalera del proceso, declaración de «Nosotros» (con un hueco para la foto que después ocupó una ilustración; ver el apartado 5), preguntas y contacto. El formulario conserva ids, campos, casilla, campo trampa y envío a `/api/contact`.
 - **Fase C, pie y legales.** Pie con firma de marca; legales maquetadas como documento sobre cal, con el contenido y los campos amarillos intactos.
 - **Fase D, pulido.** Grano casi imperceptible, alto contraste del sistema, nueva imagen para compartir (1200 × 630) y logo cuadrado para el JSON-LD.
 - **Revisión crítica.** Crítica de impeccable (31/40) y sus cuatro problemas prioritarios resueltos: el filo cortado en seco, el botón de presupuesto ausente de la barra entre 480 y 1179 px, el indicador de sección que mentía y el orden del escenario en móvil. Después, aguante del texto del navegador ampliado al 150–200 % sin desbordes.
@@ -161,13 +161,18 @@ El rediseño está en la rama `redesign-web`, sin fusionar con `main` y sin publ
 
 **Lo que tiene que aportar ARVYON**
 
-1. La fotografía del equipo para el hueco de «Nosotros»: horizontal 3:2, el equipo trabajando en una mesa con luz natural lateral; mejor a 2400 × 1600 px o más.
-2. Los datos del titular para los campos amarillos de las legales: nombre o razón social, NIF/CIF, domicilio y, si procede, inscripción en el Registro Mercantil.
-3. Casos reales y, si los hay, testimonios con permiso, para sustituir los ejemplos ilustrativos.
-4. El logotipo oficial en SVG; ahora se usan PNG y WebP a 2× y 3×.
-5. Opcional: una referencia de plazo o precio para «¿Cuánto tarda y cuánto cuesta?».
+1. Los datos del titular para los campos amarillos de las legales: nombre o razón social, NIF/CIF, domicilio y, si procede, inscripción en el Registro Mercantil.
+2. Casos reales y, si los hay, testimonios con permiso, para sustituir los ejemplos ilustrativos.
+3. El logotipo oficial en SVG; ahora se usan PNG y WebP a 2× y 3×.
+4. Opcional: una referencia de plazo o precio para «¿Cuánto tarda y cuánto cuesta?».
+
+La foto de equipo ya no hace falta: ver el apartado 5.
 
 **Antes de publicar**
 
 - La carpeta `arvyon-web/` (la web antigua) sigue en el repositorio y carga Google Fonts. Conviene borrarla o excluirla del despliegue (`.vercelignore`) para que todo se sirva desde el propio proyecto.
 - `DESIGN.md`, `PRODUCT.md` y `docs/` se publicarían junto a la web tal como está el proyecto; se pueden excluir de la misma forma.
+
+## 5. Ajustes tras la entrega
+
+- **«Nosotros» sin foto de equipo.** Por decisión del cliente no habrá foto, así que el hueco lo ocupa una ilustración propia en SVG: el trabajo a mano es un hilo ámbar que da vueltas, el filo lo corta y al otro lado sigue una sola línea hasta un nodo resuelto. Es el título de la sección («simplificar el trabajo, no complicarlo») dibujado, con los colores que el sistema ya usa para lo manual (ámbar) y lo resuelto (azul). No se mueve, es decorativa para los lectores de pantalla porque el pie de figura dice lo mismo con palabras, y en alto contraste pasa a los colores del sistema.
