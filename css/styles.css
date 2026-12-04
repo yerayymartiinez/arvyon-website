@@ -91,11 +91,14 @@
   /* Tipografía */
   --f-display: "Zalando Sans Expanded", "Zalando Sans Expanded Respaldo", Arial, sans-serif;
   --f-text: "Funnel Sans", "Funnel Sans Respaldo", system-ui, sans-serif;
-  --fs-display: clamp(2rem, 1rem + 4.5vw, 5.25rem);
-  --fs-statement: clamp(2rem, 1rem + 4vw, 4.5rem);
-  --fs-headline: clamp(1.875rem, 1.2rem + 2.6vw, 3.5rem);
-  --fs-subhead: clamp(1.5rem, 1.1rem + 1.1vw, 2.25rem);
-  --fs-title: clamp(1.1875rem, 1.02rem + .7vw, 1.5rem);
+  /* El tope en vw solo actúa en móvil con el texto del sistema ampliado: así la
+     palabra más larga de cada estilo («automatización», «implementación») sigue
+     cabiendo a lo ancho. Con el texto a tamaño normal nunca es el más pequeño. */
+  --fs-display: min(clamp(2rem, 1rem + 4.5vw, 5.25rem), 12.5vw);
+  --fs-statement: min(clamp(2rem, 1rem + 4vw, 4.5rem), 12.5vw);
+  --fs-headline: min(clamp(1.875rem, 1.2rem + 2.6vw, 3.5rem), 10vw);
+  --fs-subhead: min(clamp(1.5rem, 1.1rem + 1.1vw, 2.25rem), 8.4vw);
+  --fs-title: min(clamp(1.1875rem, 1.02rem + .7vw, 1.5rem), 7.8vw);
   --fs-lead: clamp(1.125rem, 1.03rem + .4vw, 1.3125rem);
   --fs-body: 1.0625rem;
   --fs-small: .9375rem;
@@ -254,6 +257,12 @@ html.is-locked { overflow: hidden; }
 }
 .btn .i { width: 18px; height: 18px; transition: transform var(--t-mid) var(--ease-out); }
 .btn:hover .i { transform: translateX(3px); }
+/* En móvil, con el texto del sistema muy ampliado, la etiqueta pasa a dos
+   líneas en vez de ensanchar su columna y desbordar la página. Con el texto
+   a tamaño normal todas caben en una línea y nada cambia. */
+@media (max-width: 29.99rem) {
+  .btn { padding-block: 10px; text-align: center; white-space: normal; }
+}
 
 /* Principal: azul de marca con la esquina cortada al ángulo del filo */
 .btn--primary { color: var(--papel); }
@@ -409,10 +418,18 @@ html.is-locked { overflow: hidden; }
   .hdr__nav .btn { display: none; }
 }
 
+/* En móvil basta un hueco mínimo entre logotipo y botón: la barra ya los separa */
+@media (max-width: 29.99rem) {
+  .hdr__in { gap: var(--s4); }
+}
 /* Pantallas de 360 px: el logotipo cede sitio al botón de las páginas legales */
 @media (max-width: 23.99rem) {
   .hdr__logo img { width: 162px; height: 27px; }
   .hdr__back { padding-inline: 14px; }
+}
+/* A 320 px, aún más pequeño: «Volver al inicio» cabe entero en una línea */
+@media (max-width: 21.24rem) {
+  .hdr__in:has(.hdr__back) .hdr__logo img { width: 132px; height: 22px; }
 }
 
 /* ---------- Portada ---------- */
@@ -976,6 +993,10 @@ html.is-locked { overflow: hidden; }
 .demo > * { grid-row: 1; min-width: 0; }
 
 .sheet {
+  /* Una ventana recorta lo que no le cabe: con el texto muy ampliado, la tabla
+     de ejemplo se corta en su marco en vez de ensanchar la página. */
+  overflow: hidden;
+  overflow: clip;
   background: var(--papel);
   border: 1px solid var(--linea-osc);
   border-radius: var(--r-md);
@@ -1489,7 +1510,7 @@ html.is-locked { overflow: hidden; }
 }
 .lever[data-mode="auto"] .lever__knob { transform: translateX(40px); }
 
-.cmp { margin-top: clamp(40px, 5vw, 72px); border-top: 1px solid rgba(255, 255, 255, .45); }
+.cmp { container-type: inline-size; margin-top: clamp(40px, 5vw, 72px); border-top: 1px solid rgba(255, 255, 255, .45); }
 .cmp__row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1521,6 +1542,12 @@ html.is-locked { overflow: hidden; }
 .chip--manual { background: var(--ambar); color: var(--tinta); }
 .chip--auto { background: var(--papel); color: var(--azul-tinta); }
 .cmp__note { max-width: 62ch; margin-top: var(--s6); font-size: var(--fs-small); }
+/* Si la columna se queda estrecha para su cuerpo de letra (texto del sistema
+   ampliado en móvil), la etiqueta sube encima de la frase en vez de dejarla
+   en una tira de dos palabras. A tamaño normal no actúa desde 320 px. */
+@container (max-width: 16em) {
+  .cmp__cell { flex-direction: column; align-items: flex-start; gap: var(--s2); }
+}
 
 /* Con JavaScript: cada fila muestra solo la situación elegida */
 .cmp.is-enhanced .cmp__cell {
@@ -1566,11 +1593,19 @@ html.is-locked { overflow: hidden; }
 }
 
 @media (max-width: 29.99rem) {
-  .lever { flex-wrap: nowrap; gap: 10px; }
+  .lever { gap: 10px; }
   .lever__opt { font-size: var(--fs-small); }
   .lever__track { width: 72px; height: 40px; }
   .lever__knob { width: 30px; height: 30px; left: 5px; top: 5px; }
   .lever[data-mode="auto"] .lever__knob { transform: translateX(32px); }
+}
+/* A 320 px la palanca se compacta para seguir en una sola línea */
+@media (max-width: 22.49rem) {
+  .lever { gap: 8px; }
+  .lever__opt { padding: 0; }
+  .lever__track { width: 60px; height: 36px; }
+  .lever__knob { width: 26px; height: 26px; left: 5px; top: 5px; }
+  .lever[data-mode="auto"] .lever__knob { transform: translateX(24px); }
 }
 
 @media (min-width: 60rem) {
@@ -1629,6 +1664,10 @@ html.is-locked { overflow: hidden; }
   line-height: 1.15;
   letter-spacing: -.02em;
 }
+/* Solo en el caso extremo (320 px con el texto al 200 %) una palabra de la
+   descripción no cabe junto al raíl: se parte en vez de desbordar. */
+.step__d,
+.step__out { overflow-wrap: anywhere; }
 .step__d { max-width: 40ch; color: var(--texto-osc-2); }
 .step__out {
   max-width: 40ch;
@@ -1695,7 +1734,7 @@ html.is-locked { overflow: hidden; }
 }
 
 /* ---------- Sobre nosotros: declaración y hueco fotográfico ---------- */
-.about__in { display: grid; gap: var(--s7) var(--s8); }
+.about__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s7) var(--s8); }
 .about__title {
   max-width: 15em;
   font-family: var(--f-display);

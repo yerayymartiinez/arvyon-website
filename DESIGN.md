@@ -32,31 +32,31 @@ colors:
 typography:
   display:
     fontFamily: "Zalando Sans Expanded, Zalando Sans Expanded Respaldo, Arial, sans-serif"
-    fontSize: "clamp(2rem, 1rem + 4.5vw, 5.25rem)"
+    fontSize: "min(clamp(2rem, 1rem + 4.5vw, 5.25rem), 12.5vw)"
     fontWeight: 700
     lineHeight: 0.98
     letterSpacing: "-0.035em"
   statement:
     fontFamily: "Zalando Sans Expanded, Zalando Sans Expanded Respaldo, Arial, sans-serif"
-    fontSize: "clamp(2rem, 1rem + 4vw, 4.5rem)"
+    fontSize: "min(clamp(2rem, 1rem + 4vw, 4.5rem), 12.5vw)"
     fontWeight: 650
     lineHeight: 1.04
     letterSpacing: "-0.032em"
   headline:
     fontFamily: "Zalando Sans Expanded, Zalando Sans Expanded Respaldo, Arial, sans-serif"
-    fontSize: "clamp(1.875rem, 1.2rem + 2.6vw, 3.5rem)"
+    fontSize: "min(clamp(1.875rem, 1.2rem + 2.6vw, 3.5rem), 10vw)"
     fontWeight: 650
     lineHeight: 1.02
     letterSpacing: "-0.03em"
   subhead:
     fontFamily: "Zalando Sans Expanded, Zalando Sans Expanded Respaldo, Arial, sans-serif"
-    fontSize: "clamp(1.5rem, 1.1rem + 1.1vw, 2.25rem)"
+    fontSize: "min(clamp(1.5rem, 1.1rem + 1.1vw, 2.25rem), 8.4vw)"
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "-0.025em"
   title:
     fontFamily: "Zalando Sans Expanded, Zalando Sans Expanded Respaldo, Arial, sans-serif"
-    fontSize: "clamp(1.1875rem, 1.02rem + 0.7vw, 1.5rem)"
+    fontSize: "min(clamp(1.1875rem, 1.02rem + 0.7vw, 1.5rem), 7.8vw)"
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "-0.02em"
@@ -214,6 +214,8 @@ Ambas se sirven desde `assets/fonts` como WOFF2 variables completos (sin recorta
 - **Small** (400, 0,9375 rem, 1,55): navegación, notas y texto secundario.
 - **Label** (500, 0,875 rem): rótulos de interfaz, siempre en minúscula de frase y con cifras tabulares.
 - **UI** (400, 0,8125 rem) y **Micro** (600, 0,75 rem): solo dentro de las interfaces dibujadas (bandeja, agenda, facturas) y en etiquetas de estado.
+
+Los cinco estilos en la fuente de titulares llevan además un tope proporcional al ancho (display y statement 12,5 vw, headline 10 vw, subhead 8,4 vw, title 7,8 vw). Con el texto a tamaño normal nunca actúa; con el texto del navegador ampliado al 150–200 % en un móvil, impide que la palabra más larga de cada estilo («automatización», «implementación», unos 9 em) se salga de la pantalla. Por la misma razón, en móvil los botones pueden pasar a dos líneas y las retículas de una columna usan `minmax(0, 1fr)`.
 
 ### Named Rules
 **La regla sin antetítulo.** Ningún título lleva una etiqueta pequeña encima, y no hay rótulos en mayúsculas espaciadas. El título se sostiene solo.
