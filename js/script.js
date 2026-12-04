@@ -9,7 +9,7 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
   /* ==========================================================
-     CABECERA: sombra al hacer scroll + menú móvil + sección activa
+     CABECERA: fondo al hacer scroll + menú móvil + sección activa
      ========================================================== */
   (function header() {
     var el = $('#header'), toggle = $('#menuToggle'), nav = $('#mainNav');
@@ -19,17 +19,22 @@
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
+    if (!toggle || !nav) return;
     function setMenu(open) {
       nav.classList.toggle('is-open', open);
+      el.classList.toggle('is-solid', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      document.documentElement.classList.toggle('is-locked', open);
     }
     toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
     $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
-    window.matchMedia('(min-width: 861px)').addEventListener('change', function () { setMenu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
+    });
+    window.matchMedia('(min-width: 1180px)').addEventListener('change', function () { setMenu(false); });
 
-    var links = $$('.header__list a');
+    var links = $$('.hdr__list a');
     var map = {};
     links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
     if ('IntersectionObserver' in window) {
@@ -46,164 +51,243 @@
   })();
 
   /* ==========================================================
-     DEMO EN DIRECTO: una solicitud entra, la IA la entiende,
-     y sale resuelta. Es ilustrativa y se repite en bucle.
+     ESCENA DE LA PORTADA: una solicitud entra, la IA la lee y
+     sale resuelta. Ejemplo ilustrativo que se repite en bucle,
+     con botón para pausarlo. Sin animación si se pide
+     movimiento reducido: se muestra el estado final.
      ========================================================== */
-  (function flowDemo() {
-    var root = $('#flow');
-    if (!root) return;
-    var stage = $('#flowStage'), svg = $('#flowLines'), engine = $('#engine'),
-        status = $('#engineStatus'), log = $('#flowLog');
-    var ins = $$('[data-in]', root), outs = $$('[data-out]', root);
+  (function scene() {
+    var stage = $('#sceneStage');
+    if (!stage) return;
+    var svg = $('#sceneWires'), packet = $('#scenePacket'), pauseBtn = $('#scenePause');
+    var inbox = $('.win--inbox', stage), ia = $('.win--ia', stage), iaBody = $('.ia', stage);
+    var iaStatus = $('#iaStatus'), count = $('#inboxCount');
+    var msgs = $$('.msg', stage), outs = $$('.win--out', stage);
+    var fields = {};
+    $$('[data-ia]', stage).forEach(function (n) { fields[n.getAttribute('data-ia')] = n; });
     var NS = 'http://www.w3.org/2000/svg';
 
-    var idleSub = outs.map(function (n) { return $('.node__s', n).textContent; });
-
-    var scenarios = [
-      { i: 0, o: 0, read: 'Presupuesto para reforma de local', intent: 'Oportunidad de venta, prioridad alta',
-        done: 'Contacto y tarea creados en el CRM', outSub: 'Contacto creado' },
-      { i: 1, o: 2, read: '«¿Tenéis hueco el jueves por la tarde?»', intent: 'Quiere reservar una cita',
-        done: 'Cita confirmada y recordatorio programado', outSub: 'Cita confirmada' },
-      { i: 2, o: 1, read: 'Nuevo pedido desde la web', intent: 'Datos del pedido extraídos',
-        done: 'Factura generada y enviada al cliente', outSub: 'Factura enviada' }
+    var steps = [
+      { quote: 'Presupuesto para reformar el local', what: 'Un presupuesto', data: 'Reforma de un local', act: 'Crea el contacto y una tarea' },
+      { quote: '¿Tenéis hueco el jueves por la tarde?', what: 'Una cita', data: 'Jueves, por la tarde', act: 'Propone las 17:30 y la confirma' },
+      { quote: 'Pedido web 2047: 2 unidades, envío a Valencia', what: 'Un pedido nuevo', data: '2 unidades, a Valencia', act: 'Genera la factura y la envía' }
     ];
+    var pending = ['3 sin responder', '2 sin responder', '1 sin responder'];
 
-    var inPaths = [], outPaths = [], packet, timers = [], running = false, clock = 9 * 60 + 2;
+    var wiresIn = [], wiresOut = [], timers = [], running = false, paused = false, idx = 0;
 
-    function el(name, attrs) {
+    function svgEl(name, attrs) {
       var n = document.createElementNS(NS, name);
-      Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+      Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
       return n;
     }
-    function center(node, side) {
-      var s = stage.getBoundingClientRect(), r = node.getBoundingClientRect();
-      var vertical = window.matchMedia('(max-width: 860px)').matches;
-      if (vertical) return { x: r.left - s.left + r.width / 2, y: (side === 'bottom' ? r.bottom : r.top) - s.top };
-      return { x: (side === 'right' ? r.right : r.left) - s.left, y: r.top - s.top + r.height / 2 };
+    /* Posición de un elemento respecto a la escena (sin transformaciones) */
+    function box(node) {
+      var x = 0, y = 0, n = node;
+      while (n && n !== stage) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+      return { x: x, y: y, w: node.offsetWidth, h: node.offsetHeight };
     }
-    function curve(a, b) {
-      var vertical = window.matchMedia('(max-width: 860px)').matches;
-      if (vertical) { var my = (a.y + b.y) / 2; return 'M' + a.x + ',' + a.y + ' C' + a.x + ',' + my + ' ' + b.x + ',' + my + ' ' + b.x + ',' + b.y; }
-      var mx = (a.x + b.x) / 2; return 'M' + a.x + ',' + a.y + ' C' + mx + ',' + a.y + ' ' + mx + ',' + b.y + ' ' + b.x + ',' + b.y;
+    /* Tramo en ángulo recto con esquinas redondeadas, como un esquema */
+    function route(x1, y1, x2, y2, xm) {
+      var r = Math.min(10, Math.abs(y2 - y1) / 2, Math.abs(xm - x1), Math.abs(x2 - xm));
+      if (Math.abs(y2 - y1) < 1) return 'M' + x1 + ' ' + y1 + 'H' + x2;
+      var sy = y2 > y1 ? 1 : -1, sx1 = xm > x1 ? 1 : -1, sx2 = x2 > xm ? 1 : -1;
+      return 'M' + x1 + ' ' + y1 + 'H' + (xm - sx1 * r) +
+        'Q' + xm + ' ' + y1 + ' ' + xm + ' ' + (y1 + sy * r) +
+        'V' + (y2 - sy * r) +
+        'Q' + xm + ' ' + y2 + ' ' + (xm + sx2 * r) + ' ' + y2 + 'H' + x2;
+    }
+    function routeV(x1, y1, x2, y2, ym) {
+      var r = Math.min(10, Math.abs(x2 - x1) / 2, Math.abs(ym - y1), Math.abs(y2 - ym));
+      if (Math.abs(x2 - x1) < 1) return 'M' + x1 + ' ' + y1 + 'V' + y2;
+      var sx = x2 > x1 ? 1 : -1, sy1 = ym > y1 ? 1 : -1, sy2 = y2 > ym ? 1 : -1;
+      return 'M' + x1 + ' ' + y1 + 'V' + (ym - sy1 * r) +
+        'Q' + x1 + ' ' + ym + ' ' + (x1 + sx * r) + ' ' + ym +
+        'H' + (x2 - sx * r) +
+        'Q' + x2 + ' ' + ym + ' ' + x2 + ' ' + (ym + sy2 * r) + 'V' + y2;
+    }
+
+    var mqMid = window.matchMedia('(max-width: 73.74rem)'), mqNarrow = window.matchMedia('(max-width: 47.99rem)');
+    function layout() { return mqNarrow.matches ? 'narrow' : mqMid.matches ? 'mid' : 'wide'; }
+
+    /* En tablet y móvil los resultados forman una baraja: delante, el último resuelto */
+    var order = [2, 1, 0];
+    function deal(front) {
+      if (front !== undefined) { order = [front].concat(order.filter(function (n) { return n !== front; })); }
+      order.forEach(function (n, depth) {
+        outs[n].classList.remove('d0', 'd1', 'd2');
+        outs[n].classList.add('d' + depth);
+      });
     }
 
     function build() {
       while (svg.firstChild) svg.removeChild(svg.firstChild);
-      inPaths = []; outPaths = [];
-      var vertical = window.matchMedia('(max-width: 860px)').matches;
-      var core = engine;
-      ins.forEach(function (n) {
-        var p = el('path', { d: curve(center(n, vertical ? 'bottom' : 'right'), center(core, vertical ? 'top' : 'left')) });
-        svg.appendChild(p); inPaths.push(p);
-      });
-      outs.forEach(function (n) {
-        var p = el('path', { d: curve(center(core, vertical ? 'bottom' : 'right'), center(n, vertical ? 'top' : 'left')) });
-        svg.appendChild(p); outPaths.push(p);
-      });
-      var g = el('g', { opacity: 0 });
-      g.appendChild(el('circle', { r: 11, fill: 'rgba(77,142,255,.28)' }));
-      g.appendChild(el('circle', { r: 4.5, fill: '#fff' }));
-      svg.appendChild(g); packet = g;
+      wiresIn = []; wiresOut = [];
+      var mode = layout();
+      var bi = box(inbox), ba = box(ia), paths = { inp: [], out: [] }, ports = [];
+
+      if (mode === 'narrow') {
+        var cx = Math.round(ba.x + ba.w / 2), deckTop = box(outs[order[0]]).y;
+        msgs.forEach(function () { paths.inp.push('M' + cx + ' ' + (bi.y + bi.h) + 'V' + ba.y); });
+        outs.forEach(function () { paths.out.push('M' + cx + ' ' + (ba.y + ba.h) + 'V' + (deckTop - 24)); });
+        ports.push([cx, bi.y + bi.h], [cx, ba.y], [cx, ba.y + ba.h]);
+      } else {
+        var entry = Math.round(ba.y + (mode === 'mid' ? 64 : ba.h / 2));
+        var xbus = Math.round(bi.x + bi.w + (ba.x - bi.x - bi.w) * 0.6);
+        msgs.forEach(function (m) {
+          var bm = box(m), y = Math.round(bm.y + bm.h / 2);
+          paths.inp.push(route(bi.x + bi.w, y, ba.x, entry, xbus));
+          ports.push([bi.x + bi.w, y]);
+        });
+        ports.push([ba.x, entry]);
+        if (mode === 'mid') {
+          var ox = Math.round(ba.x + ba.w / 2), oy = ba.y + ba.h, top = box(outs[order[0]]).y - 24;
+          outs.forEach(function () { paths.out.push('M' + ox + ' ' + oy + 'V' + top); });
+          ports.push([ox, oy]);
+        } else {
+          var sx = ba.x + ba.w, sy = entry;
+          outs.forEach(function (o) {
+            var bo = box(o);
+            if (bo.x > sx + 24) {
+              var y = Math.round(Math.max(bo.y + 22, Math.min(sy, bo.y + bo.h - 22)));
+              paths.out.push(route(sx, sy, bo.x, y, Math.round(sx + (bo.x - sx) * 0.5)));
+              ports.push([bo.x, y]);
+            } else {
+              var tx = Math.round(bo.x + Math.min(bo.w * 0.3, 96)), by = ba.y + ba.h;
+              paths.out.push(routeV(tx, by, tx, bo.y, Math.round((by + bo.y) / 2)));
+              ports.push([tx, bo.y], [tx, by]);
+            }
+          });
+          ports.push([sx, sy]);
+        }
+      }
+
+      paths.inp.forEach(function (d) { svg.appendChild(svgEl('path', { d: d, 'class': 'wire' })); });
+      paths.out.forEach(function (d) { svg.appendChild(svgEl('path', { d: d, 'class': 'wire' })); });
+      paths.inp.forEach(function (d) { var p = svgEl('path', { d: d, 'class': 'wire wire--lit wire--in' }); svg.appendChild(p); wiresIn.push(p); });
+      paths.out.forEach(function (d) { var p = svgEl('path', { d: d, 'class': 'wire wire--lit wire--out' }); svg.appendChild(p); wiresOut.push(p); });
+      ports.forEach(function (pt) { svg.appendChild(svgEl('circle', { cx: pt[0], cy: pt[1], r: 3.5, 'class': 'wire-node' })); });
     }
 
     function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
     function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
-    function stamp() {
-      clock += 1 + Math.floor(Math.random() * 3);
-      var h = Math.floor(clock / 60) % 24, m = clock % 60;
-      return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
-    }
-    function addLog(text, ok) {
-      var li = document.createElement('li');
-      if (ok) li.className = 'is-ok';
-      li.innerHTML = '<time></time><svg class="i" aria-hidden="true"><use href="#i-' + (ok ? 'check' : 'arrow') + '"/></svg><span></span>';
-      $('time', li).textContent = stamp();
-      $('span', li).textContent = text;
-      log.appendChild(li);
-      while (log.children.length > 4) log.removeChild(log.firstChild);
-    }
-
     function travel(path, ms, cb) {
-      if (reduceMotion) { cb(); return; }
       var len = path.getTotalLength(), t0 = null;
-      packet.setAttribute('opacity', 1);
-      function step(ts) {
-        if (!running) return;
+      if (!len) { cb(); return; }
+      packet.style.opacity = '1';
+      function frame(ts) {
+        if (!running) { packet.style.opacity = '0'; return; }
         if (t0 === null) t0 = ts;
-        var k = Math.min(1, (ts - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+        var k = Math.min(1, (ts - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
         var pt = path.getPointAtLength(len * e);
-        packet.setAttribute('transform', 'translate(' + pt.x + ',' + pt.y + ')');
-        if (k < 1) requestAnimationFrame(step); else { packet.setAttribute('opacity', 0); cb(); }
+        packet.style.transform = 'translate(' + pt.x + 'px,' + pt.y + 'px)';
+        if (k < 1) requestAnimationFrame(frame); else { packet.style.opacity = '0'; cb(); }
       }
-      requestAnimationFrame(step);
+      requestAnimationFrame(frame);
     }
 
+    function setCount(n) {
+      if (n > 0) { count.textContent = pending[3 - n]; count.className = 'pill pill--manual'; }
+      else { count.textContent = 'Todo al día'; count.className = 'pill pill--done'; }
+    }
+    function setIa(s) {
+      fields.quote.textContent = s.quote;
+      fields.what.textContent = s.what;
+      fields.data.textContent = s.data;
+      fields.act.textContent = s.act;
+    }
     function reset() {
-      ins.forEach(function (n) { n.classList.remove('is-active'); });
-      outs.forEach(function (n, i) { n.classList.remove('is-done'); $('.node__s', n).textContent = idleSub[i]; });
-      inPaths.concat(outPaths).forEach(function (p) { p.setAttribute('class', ''); });
-      engine.classList.remove('is-working');
-      status.textContent = 'En espera';
-      packet && packet.setAttribute('opacity', 0);
+      msgs.forEach(function (m) { m.classList.remove('is-done', 'is-active'); });
+      outs.forEach(function (o) { o.classList.remove('is-done', 'is-active'); });
+      iaBody.classList.add('is-reading');
+      iaStatus.textContent = 'En espera';
+      setCount(3);
+      deal(2);
     }
+    function lit(list, i, on) { if (list[i]) list[i].classList.toggle('is-on', on); }
 
-    var idx = 0;
     function play() {
       if (!running) return;
-      var s = scenarios[idx % scenarios.length]; idx++;
-      reset();
-      ins[s.i].classList.add('is-active');
-      inPaths[s.i].setAttribute('class', 'is-on');
-      var inLabel = $('.node__t', ins[s.i]).textContent;
-      addLog(inLabel + ': ' + s.read, false);
-      travel(inPaths[s.i], 900, function () {
+      var i = idx % steps.length;
+      if (i === 0 && msgs[0].classList.contains('is-done')) {
+        /* Fin de la jornada: todo resuelto. Se vuelve a empezar. */
+        reset();
+        later(play, 900);
+        return;
+      }
+      var s = steps[i];
+      msgs[i].classList.add('is-active');
+      lit(wiresIn, i, true);
+      travel(wiresIn[i], 950, function () {
         if (!running) return;
-        engine.classList.add('is-working');
-        status.textContent = 'Entendiendo la solicitud…';
+        iaBody.classList.add('is-reading');
+        iaStatus.textContent = 'Leyendo…';
         later(function () {
-          addLog('IA: ' + s.intent, false);
-          status.textContent = s.intent;
-          outPaths[s.o].setAttribute('class', 'is-on');
-          travel(outPaths[s.o], 900, function () {
+          setIa(s);
+          iaBody.classList.remove('is-reading');
+        }, 220);
+        later(function () {
+          iaStatus.textContent = 'Hecho';
+          lit(wiresOut, i, true);
+          travel(wiresOut[i], 950, function () {
             if (!running) return;
-            engine.classList.remove('is-working');
-            status.textContent = 'Resuelto';
-            outPaths[s.o].setAttribute('class', 'is-done');
-            outs[s.o].classList.add('is-done');
-            $('.node__s', outs[s.o]).textContent = s.outSub;
-            addLog(s.done, true);
-            later(play, 2600);
+            outs[i].classList.add('is-done');
+            deal(i);
+            msgs[i].classList.remove('is-active');
+            msgs[i].classList.add('is-done');
+            setCount(2 - i);
+            later(function () { lit(wiresIn, i, false); lit(wiresOut, i, false); }, 700);
+            idx++;
+            later(play, i === steps.length - 1 ? 3200 : 1700);
           });
-        }, 1100);
+        }, 1500);
       });
     }
 
-    function staticState() {
-      reset();
-      scenarios.forEach(function (s) {
-        addLog($('.node__t', ins[s.i]).textContent + ': ' + s.read, false);
-        addLog(s.done, true);
-      });
-      while (log.children.length > 4) log.removeChild(log.firstChild);
-      outs.forEach(function (n, i) { n.classList.add('is-done'); });
-      outPaths.forEach(function (p) { p.setAttribute('class', 'is-done'); });
-      status.textContent = 'Resuelto';
+    function start() {
+      if (running || paused || reduceMotion) return;
+      running = true;
+      play();
     }
-
-    function start() { if (running || reduceMotion) return; running = true; play(); }
-    function stop() { running = false; clearTimers(); }
+    function stop() {
+      running = false;
+      clearTimers();
+      packet.style.opacity = '0';
+    }
 
     build();
-    if (reduceMotion) { staticState(); }
-    var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(build, 120); });
+    var rz;
+    window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(build, 150); });
     window.addEventListener('load', build);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
 
-    if ('IntersectionObserver' in window && !reduceMotion) {
-      new IntersectionObserver(function (en) { en[0].isIntersecting && !document.hidden ? start() : stop(); }, { threshold: 0.25 }).observe(root);
-      document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
-    } else if (!reduceMotion) { start(); }
+    if (reduceMotion) return; /* El HTML ya muestra el estado final */
+
+    reset();
+    pauseBtn.hidden = false;
+    var pauseLabel = $('span', pauseBtn), pauseIcon = $('use', pauseBtn);
+    pauseBtn.addEventListener('click', function () {
+      paused = !paused;
+      pauseBtn.setAttribute('aria-pressed', String(paused));
+      pauseLabel.textContent = paused ? 'Reanudar animación' : 'Pausar animación';
+      pauseIcon.setAttribute('href', paused ? '#i-play' : '#i-pause');
+      if (paused) stop(); else start();
+    });
+
+    var visible = false;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        visible = en[0].isIntersecting;
+        if (visible && !document.hidden) later(start, running ? 0 : 1400); else stop();
+      }, { threshold: 0.2 }).observe(stage);
+    } else {
+      visible = true;
+      later(start, 1400);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else if (visible) start();
+    });
   })();
 
   /* ==========================================================

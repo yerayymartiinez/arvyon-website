@@ -7,7 +7,7 @@
   <meta name="description" content="ARVYON es un estudio de IA y automatización. Conectamos tus herramientas y eliminamos las tareas manuales para que tu negocio trabaje mejor, ahorre tiempo y crezca.">
   <meta name="author" content="ARVYON">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#05060c">
+  <meta name="theme-color" content="#05060A">
   <link rel="canonical" href="https://arvyon-website.vercel.app/">
 
   <meta property="og:type" content="website">
@@ -24,8 +24,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
-  <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/zalando-sans-expanded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/funnel-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
 
   <script type="application/ld+json">
@@ -42,41 +42,43 @@
 </head>
 <body>
 
-  <!-- Iconos reutilizables -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- Iconos: trazo de 1,6 px sobre rejilla de 24 -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
     <defs>
-      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
-      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-4.9A8 8 0 1 1 21 12Z"/></symbol>
-      <symbol id="i-form" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
-      <symbol id="i-crm" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.4c1.9.8 3 2.7 3 5.6"/></symbol>
-      <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></symbol>
-      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
-      <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="12" r="2.5"/><circle cx="5" cy="18" r="2.5"/><path d="M7.5 6H12a3 3 0 0 1 3 3v0M7.5 18H12a3 3 0 0 0 3-3v0M15 12h1.5"/></symbol>
-      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
-      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
-      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13.5 6.2 5.6A1.5 1.5 0 0 1 7.6 4.5h8.8a1.5 1.5 0 0 1 1.4 1.1l2.2 7.9v4.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18Z"/><path d="M4 13.5h4.5l1.2 2.2h4.6l1.2-2.2H20"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 7 8 6 8-6"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.6a7.6 7.6 0 0 1-11.1 6.7L4.5 19.5l1.3-4A7.6 7.6 0 1 1 20 11.6Z"/><path d="M9 11.5h.01M12.2 11.5h.01M15.4 11.5h.01"/></symbol>
+      <symbol id="i-form" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="1.5"/><path d="M8 8h8M8 11.5h8M8 15h4.5"/></symbol>
+      <symbol id="i-crm" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9.5" cy="10.5" r="2.2"/><path d="M6.4 16.2c.5-1.6 1.7-2.5 3.1-2.5s2.6.9 3.1 2.5M15 9.5h2.5M15 13h2.5"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-invoice" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-2.4-1.6-2.4 1.6L6 20.5Z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></symbol>
+      <symbol id="i-filo" viewBox="0 0 24 24"><path d="M2.5 20.5C7 15 13.5 8.6 21.5 4.2 15.8 9.6 9.6 15.2 2.5 20.5Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5Z"/></symbol>
     </defs>
   </svg>
 
   <a class="skip" href="#contenido">Saltar al contenido</a>
 
   <!-- ========== CABECERA ========== -->
-  <header class="header" id="header">
-    <div class="container header__inner">
-      <a href="#inicio" class="header__logo" aria-label="ARVYON, ir al inicio">
-        <img src="assets/img/logo-arvyon-wide.png" alt="ARVYON AI &amp; Automation Studio" width="875" height="152">
+  <header class="hdr" id="header">
+    <div class="wrap hdr__in">
+      <a href="#inicio" class="hdr__logo" aria-label="ARVYON, ir al inicio">
+        <img src="assets/img/logo-arvyon-h@2x.webp" srcset="assets/img/logo-arvyon-h@2x.webp 2x, assets/img/logo-arvyon-h@3x.webp 3x" alt="ARVYON" width="204" height="34">
       </a>
-      <button class="header__toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+      <button class="hdr__toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
         <span></span><span></span>
       </button>
-      <nav class="header__nav" id="mainNav" aria-label="Navegación principal">
-        <ul class="header__list">
+      <nav class="hdr__nav" id="mainNav" aria-label="Navegación principal">
+        <ul class="hdr__list">
           <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
           <li><a href="#antes-despues">Antes y después</a></li>
           <li><a href="#proceso">Proceso</a></li>
-          <li><a href="#sobre-nosotros">Sobre nosotros</a></li>
+          <li><a href="#sobre-nosotros">Nosotros</a></li>
           <li><a href="#preguntas">Preguntas</a></li>
         </ul>
         <a href="#contacto" class="btn btn--primary btn--sm">Solicitar presupuesto</a>
@@ -86,59 +88,138 @@
 
   <main id="contenido">
 
-    <!-- ========== HERO ========== -->
+    <!-- ========== PORTADA ========== -->
     <section class="hero" id="inicio">
-      <div class="hero__blade" aria-hidden="true"></div>
-      <div class="container">
-        <h1 class="hero__title"><span>Menos tareas manuales.</span> <span>Más crecimiento.</span></h1>
-        <div class="hero__lower">
+      <div class="wrap hero__head">
+        <h1 class="hero__title"><span class="hero__line">Menos tareas manuales.</span> <span class="hero__line">Más crecimiento.</span></h1>
+        <div class="hero__side">
           <p class="hero__lead">Diseñamos sistemas inteligentes y automatizaciones que ayudan a tu negocio a trabajar mejor, ahorrar tiempo y crecer.</p>
-          <div class="hero__actions">
-            <a href="#contacto" class="btn btn--primary">Solicitar presupuesto <svg class="i"><use href="#i-arrow"/></svg></a>
-            <a href="#antes-despues" class="btn btn--ghost">Ver la diferencia</a>
+          <div class="hero__cta">
+            <a href="#contacto" class="btn btn--primary">Solicitar presupuesto <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="#como-funciona" class="btn btn--quiet">Ver cómo funciona</a>
           </div>
         </div>
-
-        <!-- Demo en directo -->
-        <figure class="flow" id="flow" aria-label="Demostración de cómo ARVYON automatiza una solicitud, de principio a fin">
-          <div class="flow__head">
-            <span class="flow__live"><i></i> Ejemplo animado</span>
-            <span class="flow__hint">Así se ve una solicitud real convertida en trabajo hecho</span>
-          </div>
-
-          <div class="flow__stage" id="flowStage">
-            <svg class="flow__lines" id="flowLines" aria-hidden="true"></svg>
-
-            <div class="flow__col flow__col--in">
-              <p class="flow__label">Entra</p>
-              <ul class="flow__nodes">
-                <li class="node" data-in="0"><svg class="i"><use href="#i-mail"/></svg><span class="node__t">Correo</span><span class="node__s">Bandeja de entrada</span></li>
-                <li class="node" data-in="1"><svg class="i"><use href="#i-chat"/></svg><span class="node__t">WhatsApp</span><span class="node__s">Mensajes de clientes</span></li>
-                <li class="node" data-in="2"><svg class="i"><use href="#i-form"/></svg><span class="node__t">Formulario web</span><span class="node__s">Pedidos y consultas</span></li>
-              </ul>
-            </div>
-
-            <div class="flow__col flow__col--core">
-              <div class="engine" id="engine">
-                <div class="engine__ring" aria-hidden="true"></div>
-                <img class="engine__mark" src="assets/img/mark-arvyon.png" alt="" width="244" height="152">
-                <p class="engine__status" id="engineStatus">En espera</p>
-              </div>
-            </div>
-
-            <div class="flow__col flow__col--out">
-              <p class="flow__label">Sale</p>
-              <ul class="flow__nodes">
-                <li class="node node--out" data-out="0"><svg class="i"><use href="#i-crm"/></svg><span class="node__t">CRM</span><span class="node__s">Contactos y oportunidades</span></li>
-                <li class="node node--out" data-out="1"><svg class="i"><use href="#i-receipt"/></svg><span class="node__t">Facturación</span><span class="node__s">Facturas y presupuestos</span></li>
-                <li class="node node--out" data-out="2"><svg class="i"><use href="#i-calendar"/></svg><span class="node__t">Agenda</span><span class="node__s">Citas y recordatorios</span></li>
-              </ul>
-            </div>
-          </div>
-
-          <ol class="flow__log" id="flowLog" aria-live="off"></ol>
-        </figure>
       </div>
+
+      <!-- Escena: una solicitud entra y sale resuelta (ejemplo ilustrativo) -->
+      <figure class="wrap scene" id="escena" aria-labelledby="sceneCap">
+        <div class="scene__stage" id="sceneStage" aria-hidden="true">
+          <img class="scene__filo" src="assets/img/filo.svg" alt="" width="1400" height="640" decoding="async">
+          <svg class="scene__wires" id="sceneWires" focusable="false"></svg>
+
+          <div class="win win--inbox">
+            <div class="win__bar">
+              <svg class="i"><use href="#i-inbox"/></svg>
+              <span class="win__name">Bandeja de entrada</span>
+              <span class="pill pill--done" id="inboxCount">Todo al día</span>
+            </div>
+            <ul class="inbox">
+              <li class="msg is-done" data-req="0">
+                <svg class="i msg__ch"><use href="#i-mail"/></svg>
+                <div class="msg__main">
+                  <p class="msg__top"><b>Marta R.</b><span>Correo</span><time>09:02</time></p>
+                  <p class="msg__txt">Presupuesto para reformar el local</p>
+                </div>
+                <span class="msg__state"><span class="pill pill--manual">Pendiente</span><span class="pill pill--done"><svg class="i"><use href="#i-check"/></svg>Resuelta</span></span>
+                <span class="msg__strike"></span>
+              </li>
+              <li class="msg is-done" data-req="1">
+                <svg class="i msg__ch"><use href="#i-chat"/></svg>
+                <div class="msg__main">
+                  <p class="msg__top"><b>Laura G.</b><span>WhatsApp</span><time>09:05</time></p>
+                  <p class="msg__txt">¿Tenéis hueco el jueves por la tarde?</p>
+                </div>
+                <span class="msg__state"><span class="pill pill--manual">Pendiente</span><span class="pill pill--done"><svg class="i"><use href="#i-check"/></svg>Resuelta</span></span>
+                <span class="msg__strike"></span>
+              </li>
+              <li class="msg is-done" data-req="2">
+                <svg class="i msg__ch"><use href="#i-form"/></svg>
+                <div class="msg__main">
+                  <p class="msg__top"><b>Pedido web 2047</b><span>Formulario</span><time>09:07</time></p>
+                  <p class="msg__txt">2 unidades, envío a Valencia</p>
+                </div>
+                <span class="msg__state"><span class="pill pill--manual">Pendiente</span><span class="pill pill--done"><svg class="i"><use href="#i-check"/></svg>Resuelta</span></span>
+                <span class="msg__strike"></span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="win win--ia">
+            <div class="win__bar">
+              <svg class="i i--ia"><use href="#i-filo"/></svg>
+              <span class="win__name">La IA lo lee</span>
+              <span class="win__meta" id="iaStatus">Hecho</span>
+            </div>
+            <div class="ia">
+              <p class="ia__quote" data-ia="quote">Pedido web 2047: 2 unidades, envío a Valencia</p>
+              <dl class="ia__fields">
+                <div><dt>Qué pide</dt><dd data-ia="what">Un pedido nuevo</dd></div>
+                <div><dt>Datos</dt><dd data-ia="data">2 unidades, a Valencia</dd></div>
+                <div><dt>Qué hace</dt><dd data-ia="act">Genera la factura y la envía</dd></div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="scene__outs">
+            <div class="win win--out win--crm is-done d2" data-out="0">
+              <div class="win__bar">
+                <svg class="i"><use href="#i-crm"/></svg>
+                <span class="win__name">CRM</span>
+                <span class="win__meta">Clientes</span>
+              </div>
+              <ul class="rows">
+                <li class="row">
+                  <span class="row__a"><span class="avatar avatar--old">JP</span><span class="row__t"><b>Jorge P.</b><span>Cliente desde marzo</span></span></span>
+                  <span class="row__b"><span class="avatar">MR</span><span class="row__t"><b>Marta R.</b><span>Tarea: enviar presupuesto hoy</span></span><span class="pill pill--done">Nuevo</span></span>
+                </li>
+                <li class="row">
+                  <span class="row__a"><span class="avatar avatar--old">AL</span><span class="row__t"><b>Ana L.</b><span>Cliente desde enero</span></span></span>
+                  <span class="row__b"><span class="avatar avatar--old">JP</span><span class="row__t"><b>Jorge P.</b><span>Cliente desde marzo</span></span></span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="win win--out win--agenda is-done d1" data-out="1">
+              <div class="win__bar">
+                <svg class="i"><use href="#i-calendar"/></svg>
+                <span class="win__name">Agenda</span>
+                <span class="win__meta">Jueves</span>
+              </div>
+              <ol class="day">
+                <li><time>16:00</time><span class="ev ev--old">Visita de obra</span></li>
+                <li><time>17:00</time></li>
+                <li class="day__new"><time>17:30</time><span class="ev ev--new"><b>Laura G.</b><span>Confirmada</span></span></li>
+                <li><time>18:30</time></li>
+              </ol>
+            </div>
+
+            <div class="win win--out win--factura is-done d0" data-out="2">
+              <div class="win__bar">
+                <svg class="i"><use href="#i-invoice"/></svg>
+                <span class="win__name">Facturación</span>
+                <span class="win__meta">Hoy</span>
+              </div>
+              <ul class="rows">
+                <li class="row">
+                  <span class="row__a"><span class="row__t"><b>2026-0146</b><span>Cobrada</span></span><b class="num">96,80 €</b></span>
+                  <span class="row__b"><span class="row__t"><b>2026-0147</b><span>Pedido web 2047</span></span><span class="pill pill--done">Enviada</span><b class="num">184,00 €</b></span>
+                </li>
+                <li class="row">
+                  <span class="row__a"><span class="row__t"><b>2026-0145</b><span>Cobrada</span></span><b class="num">320,00 €</b></span>
+                  <span class="row__b"><span class="row__t"><b>2026-0146</b><span>Cobrada</span></span><b class="num">96,80 €</b></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <span class="scene__packet" id="scenePacket"></span>
+        </div>
+
+        <figcaption class="scene__cap">
+          <p id="sceneCap">Ejemplo ilustrativo: una solicitud entra por correo, WhatsApp o la web, la IA la entiende y sale resuelta en tu CRM, tu agenda o tu facturación.</p>
+          <button class="scene__pause" id="scenePause" type="button" aria-pressed="false" hidden><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg><span>Pausar animación</span></button>
+        </figcaption>
+      </figure>
     </section>
 
     <!-- ========== CONECTA ========== -->

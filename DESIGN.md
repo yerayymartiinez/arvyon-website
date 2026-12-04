@@ -16,6 +16,10 @@ colors:
   violeta-claro: "#A58BFF"
   violeta-tinta: "#5B2BE0"
   ambar: "#F2B33D"
+  filo-cola: "#0B9AF3"
+  filo-azul: "#1782FB"
+  filo-medio: "#5A5FF8"
+  filo-punta: "#6B3BF6"
   texto: "#F3F4F7"
   texto-2: "#C3C8D4"
   texto-3: "#8F96A8"
@@ -23,6 +27,8 @@ colors:
   texto-osc-2: "#3B4050"
   texto-osc-3: "#5A6071"
   error: "#FF7A8C"
+  pendiente: "#FFD84D"
+  pendiente-texto: "#1A1400"
 typography:
   display:
     fontFamily: "Zalando Sans Expanded, Arial, sans-serif"
@@ -52,12 +58,27 @@ typography:
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
+  small:
+    fontFamily: "Funnel Sans, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.55
   label:
     fontFamily: "Funnel Sans, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 500
     lineHeight: 1.35
     fontFeature: "\"tnum\" 1"
+  ui:
+    fontFamily: "Funnel Sans, system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.4
+  micro:
+    fontFamily: "Funnel Sans, system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 600
+    lineHeight: 1
 rounded:
   none: "0px"
   xs: "2px"
@@ -143,6 +164,12 @@ Negro profundo y azul de marca, con el violeta reservado a la IA y un ámbar cá
 ### Tertiary
 - **Ámbar** (#F2B33D): solo para lo manual o pendiente («A mano», «Sin responder»). Siempre con texto tinta encima cuando es relleno (10,9:1). Es el único color cálido del sistema y por eso no se usa para nada más.
 
+### Filo
+- **Cola** (#0B9AF3), **azul** (#1782FB), **medio** (#5A5FF8) y **punta** (#6B3BF6): los colores medidos sobre el trazo del logo, de la cola a la punta. Solo existen dentro del trazo de marca (`assets/img/filo.svg`, el tachado y la imagen para redes).
+
+### Funcional
+- **Pendiente** (#FFD84D sobre #1A1400): marca los datos del titular que faltan en las páginas legales (`.todo`). Desaparece cuando se completan.
+
 ### Neutral
 - **Tinta** (#05060A): suelo principal. **Tinta 2/3/4** (#0A0C12, #11141D, #181C27): capas de superficie, paneles de interfaz y estados.
 - **Cal** (#EEF0F3) y **Cal 2** (#E3E6EC): suelo y líneas de las secciones claras. **Papel** (#FFFFFF): paneles de interfaz sobre cal.
@@ -170,7 +197,9 @@ Ambas se sirven desde `assets/fonts` como WOFF2 variables completos (sin recorta
 - **Title** (600, clamp 1,19 → 1,5 rem, 1,15): títulos de servicio, fase, pregunta y paso.
 - **Lead** (400, clamp 1,125 → 1,31 rem, 1,5): entradillas, máximo 34 em de ancho.
 - **Body** (400, 1,0625 rem, 1,6): texto corrido, máximo unos 65 caracteres por línea.
+- **Small** (400, 0,9375 rem, 1,55): navegación, notas y texto secundario.
 - **Label** (500, 0,875 rem): rótulos de interfaz, siempre en minúscula de frase y con cifras tabulares.
+- **UI** (400, 0,8125 rem) y **Micro** (600, 0,75 rem): solo dentro de las interfaces dibujadas (bandeja, agenda, facturas) y en etiquetas de estado.
 
 ### Named Rules
 **La regla sin antetítulo.** Ningún título lleva una etiqueta pequeña encima, y no hay rótulos en mayúsculas espaciadas. El título se sostiene solo.
