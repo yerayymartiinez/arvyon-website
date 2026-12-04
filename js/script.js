@@ -452,6 +452,8 @@
      ========================================================== */
   var FORM_ENDPOINT = '/api/contact';
   var CONTACT_EMAIL = 'info.arvyon@gmail.com';
+  /* Enlace para los avisos: el <wbr> deja cortar delante de la @ en pantallas estrechas */
+  var MAIL_LINK = '<a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL.replace('@', '<wbr>@') + '</a>';
 
   (function contactForm() {
     var form = $('#contactForm');
@@ -492,14 +494,14 @@
         var body = 'Nombre: ' + data.nombre + '\nEmpresa: ' + data.empresa + '\nCorreo: ' + data.email +
                    '\nServicio: ' + (data.servicio || '—') + '\n\n' + data.mensaje + '\n\n(Acepto la política de privacidad de ARVYON.)';
         window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Solicitud de presupuesto — ' + data.nombre) + '&body=' + encodeURIComponent(body);
-        say('Hemos abierto tu programa de correo con el mensaje listo. Pulsa enviar allí. Si no se abre, escríbenos a <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>.', '');
+        say('Hemos abierto tu programa de correo con el mensaje listo. Pulsa enviar allí. Si no se abre, escríbenos a ' + MAIL_LINK + '.', '');
         return;
       }
 
       btn.disabled = true; btnText.textContent = 'Enviando…'; say('', '');
       fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); say('Solicitud enviada. Te responderemos por correo lo antes posible.', 'ok'); })
-        .catch(function () { say('No hemos podido enviar la solicitud. Inténtalo de nuevo o escríbenos a <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>.', 'error'); })
+        .catch(function () { say('No hemos podido enviar la solicitud. Inténtalo de nuevo o escríbenos a ' + MAIL_LINK + '.', 'error'); })
         .then(function () { btn.disabled = false; btnText.textContent = 'Enviar solicitud'; });
     });
   })();

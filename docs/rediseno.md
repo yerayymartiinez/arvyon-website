@@ -161,10 +161,11 @@ El rediseño está en la rama `redesign-web`, sin fusionar con `main` y sin publ
 
 **Lo que tiene que aportar ARVYON**
 
-1. Los datos del titular para los campos amarillos de las legales: nombre o razón social, NIF/CIF, domicilio y, si procede, inscripción en el Registro Mercantil.
-2. Casos reales y, si los hay, testimonios con permiso, para sustituir los ejemplos ilustrativos.
-3. El logotipo oficial en SVG; ahora se usan PNG y WebP a 2× y 3×.
-4. Opcional: una referencia de plazo o precio para «¿Cuánto tarda y cuánto cuesta?».
+1. La contraseña de aplicación de info.arvyon@gmail.com, guardada en Vercel como `GMAIL_APP_PASSWORD` (pasos en el README). Sin ella el formulario no puede enviar.
+2. Los datos del titular para los campos amarillos de las legales: nombre o razón social, NIF/CIF, domicilio y, si procede, inscripción en el Registro Mercantil.
+3. Casos reales y, si los hay, testimonios con permiso, para sustituir los ejemplos ilustrativos.
+4. El logotipo oficial en SVG; ahora se usan PNG y WebP a 2× y 3×.
+5. Opcional: una referencia de plazo o precio para «¿Cuánto tarda y cuánto cuesta?».
 
 La foto de equipo ya no hace falta: ver el apartado 5.
 
@@ -176,3 +177,10 @@ La foto de equipo ya no hace falta: ver el apartado 5.
 ## 5. Ajustes tras la entrega
 
 - **«Nosotros» sin foto de equipo.** Por decisión del cliente no habrá foto, así que el hueco lo ocupa una ilustración propia en SVG: el trabajo a mano es un hilo ámbar que da vueltas, el filo lo corta y al otro lado sigue una sola línea hasta un nodo resuelto. Es el título de la sección («simplificar el trabajo, no complicarlo») dibujado, con los colores que el sistema ya usa para lo manual (ámbar) y lo resuelto (azul). No se mueve, es decorativa para los lectores de pantalla porque el pie de figura dice lo mismo con palabras, y en alto contraste pasa a los colores del sistema.
+- **Correo de la empresa.** info.arvyon@gmail.com sustituye a info@arvyon.com en toda la web: preguntas, contacto, pie, datos estructurados, avisos del formulario y las tres legales. La dirección es más larga y, con la letra al 200 % en móvil, desbordaba el bloque de contacto; ahora puede cortar delante de la arroba, que es donde se cortan las direcciones.
+- **Formulario conectado.** `api/contact.js` ya enviaba por Gmail; faltaba configurarlo. En Vercel quedan `GMAIL_USER` y `CONTACT_TO` con info.arvyon@gmail.com, en Production y Preview. Falta la contraseña de aplicación (`GMAIL_APP_PASSWORD`), que solo puede crear el titular de la cuenta; los pasos están en el README. La web publicada hoy sale de `main`, es la antigua y no incluye la función: en producción, el formulario funcionará cuando se publique esta rama.
+
+**Comprobado**
+
+- La función, en local y con un transporte simulado (no sale ningún correo): una solicitud válida va de «Web ARVYON» a info.arvyon@gmail.com con «Responder» dirigido al visitante; con el campo trampa relleno responde como si todo fuera bien, pero no envía nada; sin consentimiento devuelve 400 y sin contraseña 500, y el formulario muestra entonces el aviso con el correo.
+- Los avisos del formulario, el bloque de contacto, el pie y las legales con la dirección nueva: sin desbordes de 320 a 1440 px con la letra al 100, 150 y 200 %.
