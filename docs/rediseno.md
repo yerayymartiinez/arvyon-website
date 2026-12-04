@@ -124,3 +124,50 @@ Se construye la dirección A. Es la única que nace del propio logo, cuenta el m
 - **Del registro (B):** cada solicitud de la demo lleva su hora y su referencia en cifras tabulares, como un asiento, lo que da verosimilitud sin inventar datos del negocio.
 
 Si al construirla resultara genérica, el plan era cambiarla. Las comprobaciones con capturas de cada fase están en el historial de commits.
+
+---
+
+## 4. Resultado y entrega
+
+El rediseño está en la rama `redesign-web`, sin fusionar con `main` y sin publicar. Cada fase es un commit que explica el porqué.
+
+**Qué cambió**
+
+- **Dirección y sistema.** `DESIGN.md` con los tokens y las reglas; tipografías nuevas autoalojadas (Zalando Sans Expanded para titulares, Funnel Sans para texto) con respaldos de métricas ajustadas, para que la carga no mueva la página.
+- **Fase A, portada.** El titular a escala de cartel y una escena con interfaces dibujadas: tres solicitudes (correo, WhatsApp, formulario) entran, la IA las lee y el filo de la marca las tacha mientras aparecen resueltas en agenda, CRM y facturación. Se puede pausar y, con movimiento reducido, queda en su estado final.
+- **Fase B, resto de secciones.** Una composición distinta en cada una sobre tres suelos (tinta, cal y campo azul): índice de servicios con interfaz de ejemplo, recorrido de «Cómo funciona» ligado al scroll, palanca de «Antes y después» que tacha lo manual, escalera del proceso, declaración de «Nosotros» con hueco para la foto, preguntas y contacto. El formulario conserva ids, campos, casilla, campo trampa y envío a `/api/contact`.
+- **Fase C, pie y legales.** Pie con firma de marca; legales maquetadas como documento sobre cal, con el contenido y los campos amarillos intactos.
+- **Fase D, pulido.** Grano casi imperceptible, alto contraste del sistema, nueva imagen para compartir (1200 × 630) y logo cuadrado para el JSON-LD.
+- **Revisión crítica.** Crítica de impeccable (31/40) y sus cuatro problemas prioritarios resueltos: el filo cortado en seco, el botón de presupuesto ausente de la barra entre 480 y 1179 px, el indicador de sección que mentía y el orden del escenario en móvil. Después, aguante del texto del navegador ampliado al 150–200 % sin desbordes.
+
+**Decisiones difíciles**
+
+- La dirección asignada por el sorteo (el cuadro eléctrico) se descartó por los dos motivos de hecho del apartado 3.
+- La crítica de impeccable se hizo en un solo contexto, sin agentes paralelos: esta sesión no los lanza sin que se pidan. Tampoco hubo entrevista de `init`; `PRODUCT.md` se redactó a partir del brief.
+- La cabecera usa el logotipo sin «AI & Automation Studio»: a 34 px de alto era ilegible. El lema vive en el pie.
+- Se mantienen los seis enlaces de la navegación, porque son las secciones reales. Por debajo de 480 px el botón de presupuesto vive en el menú, no en la barra.
+- «CRM» sigue en el texto de los ejemplos por ser copy del cliente; para un dueño de pyme sería más claro «tu lista de clientes».
+- Los ejemplos siguen rotulados como ilustrativos y no hay cifras, clientes, testimonios ni premios inventados.
+- Las skills de diseño usadas (impeccable, ui-ux-pro-max) no se suben al repositorio de la web.
+
+**Comprobado al cerrar**
+
+- Cuatro páginas en diez tamaños, de 360 a 1920 px y 844 × 390 en horizontal: sin desbordes horizontales ni errores de consola, también con movimiento reducido.
+- Texto del navegador al 150 % y al 200 % de 320 a 1440 px: sin desbordes. Con el texto a tamaño normal, de 360 a 1920 px la portada es idéntica píxel a píxel a la versión anterior al ajuste.
+- `impeccable detect` sin avisos en los archivos y en la página renderizada a 390, 820, 1440 y 1920 px.
+- CLS de la portada por debajo de 0,001. En las legales, a 390 px y con las fuentes retrasadas 1,5 s a propósito, 0,025: el título pasa de una a dos líneas cuando llega la fuente.
+- Formulario: validación, consentimiento y envío comprobados contra una respuesta simulada de `/api/contact`.
+- `npm run check:legal` sigue fallando mientras haya campos pendientes, como debe.
+
+**Lo que tiene que aportar ARVYON**
+
+1. La fotografía del equipo para el hueco de «Nosotros»: horizontal 3:2, el equipo trabajando en una mesa con luz natural lateral; mejor a 2400 × 1600 px o más.
+2. Los datos del titular para los campos amarillos de las legales: nombre o razón social, NIF/CIF, domicilio y, si procede, inscripción en el Registro Mercantil.
+3. Casos reales y, si los hay, testimonios con permiso, para sustituir los ejemplos ilustrativos.
+4. El logotipo oficial en SVG; ahora se usan PNG y WebP a 2× y 3×.
+5. Opcional: una referencia de plazo o precio para «¿Cuánto tarda y cuánto cuesta?».
+
+**Antes de publicar**
+
+- La carpeta `arvyon-web/` (la web antigua) sigue en el repositorio y carga Google Fonts. Conviene borrarla o excluirla del despliegue (`.vercelignore`) para que todo se sirva desde el propio proyecto.
+- `DESIGN.md`, `PRODUCT.md` y `docs/` se publicarían junto a la web tal como está el proyecto; se pueden excluir de la misma forma.
