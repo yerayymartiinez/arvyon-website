@@ -31,63 +31,63 @@ colors:
   pendiente-texto: "#1A1400"
 typography:
   display:
-    fontFamily: "Zalando Sans Expanded, Arial, sans-serif"
-    fontSize: "clamp(2.125rem, 1rem + 4.5vw, 5.25rem)"
+    fontFamily: "Zalando Sans Expanded, Zalando Sans Expanded Respaldo, Arial, sans-serif"
+    fontSize: "clamp(2rem, 1rem + 4.5vw, 5.25rem)"
     fontWeight: 700
     lineHeight: 0.98
     letterSpacing: "-0.035em"
   statement:
-    fontFamily: "Zalando Sans Expanded, Arial, sans-serif"
+    fontFamily: "Zalando Sans Expanded, Zalando Sans Expanded Respaldo, Arial, sans-serif"
     fontSize: "clamp(2rem, 1rem + 4vw, 4.5rem)"
     fontWeight: 650
     lineHeight: 1.04
     letterSpacing: "-0.032em"
   headline:
-    fontFamily: "Zalando Sans Expanded, Arial, sans-serif"
+    fontFamily: "Zalando Sans Expanded, Zalando Sans Expanded Respaldo, Arial, sans-serif"
     fontSize: "clamp(1.875rem, 1.2rem + 2.6vw, 3.5rem)"
     fontWeight: 650
     lineHeight: 1.02
     letterSpacing: "-0.03em"
   subhead:
-    fontFamily: "Zalando Sans Expanded, Arial, sans-serif"
+    fontFamily: "Zalando Sans Expanded, Zalando Sans Expanded Respaldo, Arial, sans-serif"
     fontSize: "clamp(1.5rem, 1.1rem + 1.1vw, 2.25rem)"
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "-0.025em"
   title:
-    fontFamily: "Zalando Sans Expanded, Arial, sans-serif"
+    fontFamily: "Zalando Sans Expanded, Zalando Sans Expanded Respaldo, Arial, sans-serif"
     fontSize: "clamp(1.1875rem, 1.02rem + 0.7vw, 1.5rem)"
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "-0.02em"
   lead:
-    fontFamily: "Funnel Sans, system-ui, sans-serif"
+    fontFamily: "Funnel Sans, Funnel Sans Respaldo, system-ui, sans-serif"
     fontSize: "clamp(1.125rem, 1.03rem + 0.4vw, 1.3125rem)"
     fontWeight: 400
     lineHeight: 1.5
   body:
-    fontFamily: "Funnel Sans, system-ui, sans-serif"
+    fontFamily: "Funnel Sans, Funnel Sans Respaldo, system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.6
   small:
-    fontFamily: "Funnel Sans, system-ui, sans-serif"
+    fontFamily: "Funnel Sans, Funnel Sans Respaldo, system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.55
   label:
-    fontFamily: "Funnel Sans, system-ui, sans-serif"
+    fontFamily: "Funnel Sans, Funnel Sans Respaldo, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 500
     lineHeight: 1.35
     fontFeature: "\"tnum\" 1"
   ui:
-    fontFamily: "Funnel Sans, system-ui, sans-serif"
+    fontFamily: "Funnel Sans, Funnel Sans Respaldo, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.4
   micro:
-    fontFamily: "Funnel Sans, system-ui, sans-serif"
+    fontFamily: "Funnel Sans, Funnel Sans Respaldo, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1
@@ -196,15 +196,15 @@ Negro profundo y azul de marca, con el violeta reservado a la IA y un ámbar cá
 
 ## Typography
 
-**Display Font:** Zalando Sans Expanded (con Arial, sans-serif)
-**Body Font:** Funnel Sans (con system-ui, sans-serif)
+**Display Font:** Zalando Sans Expanded (con Zalando Sans Expanded Respaldo, Arial, sans-serif)
+**Body Font:** Funnel Sans (con Funnel Sans Respaldo, system-ui, sans-serif)
 
 **Character:** Una grotesca ancha y geométrica para hablar alto, de la misma familia visual que el logotipo, y una grotesca estrecha y franca para explicar. El contraste de anchura hace el trabajo que en otros sistemas hace el color.
 
-Ambas se sirven desde `assets/fonts` como WOFF2 variables completos (sin recortar), con su licencia OFL al lado.
+Ambas se sirven desde `assets/fonts` como WOFF2 variables completos (sin recortar), con su licencia OFL al lado. Los «Respaldo» no son fuentes nuevas: son Arial con `size-adjust` y métricas verticales ajustadas a cada familia (119 % para la de titulares, 99,6 % y 94 % para la de texto), para que el cambio de fuente al cargar no mueva el texto.
 
 ### Hierarchy
-- **Display** (700, clamp 2,125 → 5,25 rem, 0,98): solo el titular de la portada.
+- **Display** (700, clamp 2 → 5,25 rem, 0,98): solo el titular de la portada; a 360 px cada frase cabe en una línea.
 - **Statement** (650, clamp 2 → 4,5 rem, 1,04): la declaración de «Sobre nosotros». Nunca supera al titular de la portada.
 - **Headline** (650, clamp 1,875 → 3,5 rem, 1,02): títulos de sección.
 - **Subhead** (600, clamp 1,5 → 2,25 rem, 1,1): el índice de servicios.
@@ -226,7 +226,7 @@ Contenedor de 1280 px con márgenes laterales de clamp(20 px, 4 vw, 48 px). Ret�
 
 Cada sección tiene una composición distinta: escena a todo el ancho (portada), índice con vista previa (servicios), escenario fijo con pasos que avanzan al bajar (cómo funciona), filas con palanca sobre campo azul (antes y después), escalera ascendente siguiendo el ángulo del filo (proceso), declaración tipográfica con hueco fotográfico (sobre nosotros), dos columnas con título fijo (preguntas) y formulario como panel de entrada (contacto). El pie es una firma sobria sobre tinta: logotipo completo, índice de la página que arranca a la altura del panel del formulario y letra pequeña. Las páginas legales son documentos sobre cal, con el título fijo a la izquierda y el texto a 66 caracteres de ancho; los datos pendientes del titular siguen en amarillo.
 
-Puntos de corte: 1180 px (menú completo), 1024 px (la escalera del proceso pasa a lista vertical), 960 px (columnas a una), 768 px (firma e índice del pie lado a lado), 640 px (móvil). Todo se prueba de 360 a 1920 px y en horizontal en móvil.
+Puntos de corte: 1280 px (contacto a dos columnas), 1180 px (menú completo), 1024 px (la escalera del proceso pasa a lista vertical), 960 px (columnas a una), 768 px (firma e índice del pie lado a lado), 640 px (móvil). Todo se prueba de 360 a 1920 px y en horizontal en móvil.
 
 ## Elevation & Depth
 

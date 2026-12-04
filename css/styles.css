@@ -19,6 +19,36 @@
   font-display: swap;
 }
 
+/* Respaldos con las métricas de las fuentes de marca (anchura media medida sobre el texto de la
+   página): si la fuente tarda en llegar, el texto ocupa casi lo mismo y no salta al cambiar. */
+@font-face {
+  font-family: "Zalando Sans Expanded Respaldo";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  font-weight: 100 900;
+  size-adjust: 119%;
+  ascent-override: 81%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Funnel Sans Respaldo";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  font-weight: 100 549;
+  size-adjust: 99.6%;
+  ascent-override: 100.4%;
+  descent-override: 25.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Funnel Sans Respaldo";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  font-weight: 550 900;
+  size-adjust: 94%;
+  ascent-override: 106.4%;
+  descent-override: 26.6%;
+  line-gap-override: 0%;
+}
+
 /* ---------- Tokens ---------- */
 :root {
   /* Suelos */
@@ -59,9 +89,9 @@
   --linea-osc: rgba(5, 6, 10, .12);
 
   /* Tipografía */
-  --f-display: "Zalando Sans Expanded", Arial, sans-serif;
-  --f-text: "Funnel Sans", system-ui, sans-serif;
-  --fs-display: clamp(2.125rem, 1rem + 4.5vw, 5.25rem);
+  --f-display: "Zalando Sans Expanded", "Zalando Sans Expanded Respaldo", Arial, sans-serif;
+  --f-text: "Funnel Sans", "Funnel Sans Respaldo", system-ui, sans-serif;
+  --fs-display: clamp(2rem, 1rem + 4.5vw, 5.25rem);
   --fs-statement: clamp(2rem, 1rem + 4vw, 4.5rem);
   --fs-headline: clamp(1.875rem, 1.2rem + 2.6vw, 3.5rem);
   --fs-subhead: clamp(1.5rem, 1.1rem + 1.1vw, 2.25rem);
@@ -105,6 +135,11 @@
   --t-fast: 160ms;
   --t-mid: 280ms;
   --t-slow: 600ms;
+
+  /* Grano: ruido fractal a muy baja opacidad, generado en el propio CSS (sin peticiones).
+     Blanco sobre tinta; oscuro sobre azul y cal, para no restar contraste al texto. */
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .08 0 0 0 -.03'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grano-osc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .1 0 0 0 -.035'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 /* ---------- Base ---------- */
@@ -121,7 +156,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--tinta);
+  background: var(--grano) var(--tinta);
   color: var(--texto);
   font-family: var(--f-text);
   font-size: var(--fs-body);
@@ -665,6 +700,12 @@ html.is-locked { overflow: hidden; }
 .scene__pause:hover { color: var(--texto); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .42); }
 .scene__pause .i { width: 16px; height: 16px; }
 
+/* Pantallas anchas: el escenario deja de ocupar la ventana y el filo pasa a ir a sangre,
+   para que el trazo cruce de borde a borde en vez de cortarse en seco */
+@media (min-width: 90rem) {
+  .scene__filo { left: calc(50% - 50vw); right: auto; width: 100vw; }
+}
+
 /* Tablet y móvil: los resultados se apilan como una baraja */
 @media (max-width: 73.74rem) {
   .scene__stage { height: 660px; }
@@ -738,7 +779,7 @@ html.is-locked { overflow: hidden; }
 
 .sec--cal {
   --focus: var(--azul-tinta);
-  background: var(--cal);
+  background: var(--grano-osc) var(--cal);
   color: var(--texto-osc);
 }
 
@@ -1355,7 +1396,7 @@ html.is-locked { overflow: hidden; }
   --cut: clamp(36px, 5vw, 80px);
   margin-top: calc(-1 * var(--cut));
   padding-top: calc(var(--section) + var(--cut));
-  background: var(--azul);
+  background: var(--grano-osc) var(--azul);
   color: var(--papel);
   /* El borde superior sube en diagonal: el filo separa el antes del después */
   clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
@@ -1843,7 +1884,9 @@ html.is-locked { overflow: hidden; }
   .form__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (min-width: 60rem) {
+/* A dos columnas solo desde 1280 px: por debajo, el título se partía en tres líneas y el
+   desplegable recortaba «Selecciona un servicio» */
+@media (min-width: 80rem) {
   .contact__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 6vw, 112px); align-items: start; }
   .contact__info { position: sticky; top: calc(var(--hdr) + 48px); }
 }
@@ -1939,7 +1982,7 @@ html.is-locked { overflow: hidden; }
   --focus: var(--azul-tinta);
   padding-top: calc(var(--hdr) + clamp(48px, 7vw, 104px));
   padding-bottom: var(--section);
-  background: var(--cal);
+  background: var(--grano-osc) var(--cal);
   color: var(--texto-osc-2);
 }
 .legal__in { display: grid; gap: var(--s7); }
@@ -2033,6 +2076,21 @@ html.is-locked { overflow: hidden; }
   .legal__head { position: static; margin-bottom: 24px; }
   .legal__head h1, .legal__body h2, .legal__body strong, .legal__table th { color: var(--texto-osc); }
   .legal__body a { color: var(--texto-osc); }
+}
+
+/* ---------- Colores forzados (alto contraste de Windows) ----------
+   Ese modo borra fondos y sombras: los botones y la palanca recuperan su contorno con colores del sistema. */
+@media (forced-colors: active) {
+  .btn { border: 1px solid ButtonText; }
+  .lever__track { border: 1px solid CanvasText; }
+  .lever__knob { forced-color-adjust: none; background: CanvasText; box-shadow: none; }
+  .consent input:checked { forced-color-adjust: none; border-color: Highlight; background: Highlight; }
+  .consent input:checked::after { border-color: HighlightText; }
+  .todo { forced-color-adjust: none; }
+  /* El logotipo es blanco: se le da su suelo de tinta para que no desaparezca en temas claros */
+  .hdr__logo,
+  .ftr__logo { forced-color-adjust: none; background: var(--tinta); }
+  body, .sec--cal, .cmp-sec, .legal { background-image: none; }
 }
 
 /* ---------- Movimiento reducido ---------- */
