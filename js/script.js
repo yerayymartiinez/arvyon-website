@@ -291,23 +291,143 @@
   })();
 
   /* ==========================================================
-     ANTES Y DESPUÉS: interruptor
+     SERVICIOS: índice con vista previa en escritorio y acordeón
+     en móvil. Siempre hay uno abierto. Sin JavaScript se ven
+     los cuatro desplegados.
+     ========================================================== */
+  (function services() {
+    var root = $('#svc');
+    if (!root) return;
+    var btns = $$('.svc__btn', root);
+    var panels = btns.map(function (b) { return document.getElementById(b.getAttribute('aria-controls')); });
+
+    function open(i) {
+      btns.forEach(function (b, k) {
+        var on = k === i;
+        b.setAttribute('aria-expanded', String(on));
+        if (on) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
+        panels[k].classList.toggle('is-open', on);
+      });
+    }
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-expanded') === 'true') return;
+        /* En el acordeón, si se cierra un panel de arriba, la página no salta */
+        var before = b.getBoundingClientRect().top;
+        open(i);
+        var shift = b.getBoundingClientRect().top - before;
+        if (Math.abs(shift) > 1) {
+          var html = document.documentElement, prev = html.style.scrollBehavior;
+          html.style.scrollBehavior = 'auto';
+          window.scrollBy(0, shift);
+          html.style.scrollBehavior = prev;
+        }
+      });
+    });
+    root.classList.add('is-enhanced');
+    open(0);
+  })();
+
+  /* ==========================================================
+     CÓMO FUNCIONA: el escenario sigue al paso que se lee.
+     Escritorio: el escenario queda fijo y cambia al bajar.
+     Móvil: el recorrido se reproduce una vez al aparecer.
+     Con movimiento reducido en móvil se ve el estado final.
+     ========================================================== */
+  (function journey() {
+    var stage = $('#howStage'), list = $('#howSteps');
+    if (!stage || !list) return;
+    var steps = $$('.how__step', list);
+    var wide = window.matchMedia('(min-width: 60rem)');
+    var current = 0, played = false, timers = [], ticking = false;
+
+    function set(n) {
+      if (n === current) return;
+      current = n;
+      stage.setAttribute('data-step', String(n));
+      steps.forEach(function (s, i) {
+        s.classList.toggle('is-current', i + 1 === n);
+        s.classList.toggle('is-past', i + 1 < n);
+      });
+    }
+    function fromScroll() {
+      var line = window.innerHeight * 0.55, n = 1;
+      steps.forEach(function (s, i) { if (s.getBoundingClientRect().top < line) n = i + 1; });
+      set(n);
+    }
+    function onScroll() {
+      if (ticking || !wide.matches) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; fromScroll(); });
+    }
+    function mode() {
+      timers.forEach(clearTimeout); timers = [];
+      list.classList.toggle('is-synced', wide.matches);
+      if (wide.matches) fromScroll();
+      else set(reduceMotion || played || !('IntersectionObserver' in window) ? 4 : 1);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    wide.addEventListener('change', mode);
+    mode();
+
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting || wide.matches || played) return;
+        played = true;
+        [2, 3, 4].forEach(function (n, k) {
+          timers.push(setTimeout(function () { set(n); }, 600 + k * 1100));
+        });
+      }, { threshold: 0.4 });
+      io.observe(stage);
+    }
+  })();
+
+  /* ==========================================================
+     ANTES Y DESPUÉS: palanca. Los botones llevan aria-pressed;
+     la pista también se puede pulsar con el ratón.
      ========================================================== */
   (function compare() {
     var list = $('#cmp');
     if (!list) return;
-    var btns = $$('.switch__btn');
-    btns.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var mode = b.getAttribute('data-mode');
-        list.setAttribute('data-mode', mode);
-        btns.forEach(function (x) {
-          var on = x === b;
-          x.classList.toggle('is-on', on);
-          x.setAttribute('aria-pressed', String(on));
-        });
+    var btns = $$('.switch__btn'), lever = $('.lever'), track = $('.lever__track');
+    function setMode(mode) {
+      list.setAttribute('data-mode', mode);
+      if (lever) lever.setAttribute('data-mode', mode);
+      btns.forEach(function (x) {
+        var on = x.getAttribute('data-mode') === mode;
+        x.classList.toggle('is-on', on);
+        x.setAttribute('aria-pressed', String(on));
       });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); });
     });
+    if (track) {
+      track.addEventListener('click', function () {
+        setMode(list.getAttribute('data-mode') === 'auto' ? 'manual' : 'auto');
+      });
+    }
+    list.classList.add('is-enhanced');
+    setMode(list.getAttribute('data-mode') || 'manual');
+  })();
+
+  /* ==========================================================
+     PROCESO: la escalera se dibuja una vez al llegar a ella.
+     Si ya está a la vista al cargar, o se pide movimiento
+     reducido, se muestra directamente.
+     ========================================================== */
+  (function stairs() {
+    var list = $('#steps');
+    if (!list || reduceMotion || !('IntersectionObserver' in window)) return;
+    if (list.getBoundingClientRect().top < window.innerHeight) return;
+    list.classList.add('is-armed');
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      list.classList.add('is-drawn');
+      io.disconnect();
+    }, { threshold: 0.3 });
+    io.observe(list);
   })();
 
   /* ==========================================================

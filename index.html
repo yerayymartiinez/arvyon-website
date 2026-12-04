@@ -222,91 +222,201 @@
       </figure>
     </section>
 
-    <!-- ========== CONECTA ========== -->
-    <section class="stack" aria-label="Herramientas que conectamos">
-      <div class="container stack__inner">
-        <p class="stack__title">Trabajamos con lo que ya usas</p>
-        <ul class="stack__list">
-          <li>Correo</li>
-          <li>WhatsApp</li>
-          <li>CRM</li>
-          <li>Hojas de cálculo</li>
-          <li>Facturación</li>
-          <li>Calendario</li>
-          <li>Tienda online</li>
-          <li>Almacenamiento</li>
-        </ul>
+    <!-- ========== SERVICIOS (suelo claro) ========== -->
+    <section class="sec sec--cal svc-sec" id="servicios" aria-labelledby="svcTitle">
+      <div class="wrap">
+        <div class="svc-head">
+          <h2 class="h2" id="svcTitle">Lo que podemos quitarte de encima</h2>
+          <p class="svc-head__lead">Cuatro maneras de trabajar menos a mano. Todas parten de los programas que ya usas.</p>
+        </div>
+
+        <div class="svc" id="svc">
+          <h3 class="svc__name">
+            <button class="svc__btn" type="button" id="svcB1" aria-expanded="true" aria-controls="svcP1">
+              <span>Automatización de procesos</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </h3>
+          <div class="svc__panel" id="svcP1" role="region" aria-labelledby="svcB1">
+            <p class="svc__desc">Automatizamos tareas repetitivas y conectamos herramientas para que el trabajo avance sin que nadie lo empuje.</p>
+            <figure class="svc__demo">
+              <div class="demo demo--auto" aria-hidden="true">
+                <div class="sheet sheet--mail">
+                  <p class="sheet__bar"><svg class="i"><use href="#i-mail"/></svg><b>Proveedor de material</b><time>08:41</time></p>
+                  <p class="sheet__sub">Factura de abril</p>
+                  <p class="file"><svg class="i"><use href="#i-invoice"/></svg>factura-0423.pdf</p>
+                </div>
+                <div class="sheet sheet--grid">
+                  <p class="sheet__bar"><svg class="i"><use href="#i-form"/></svg><b>Gastos 2026</b><span>Hoja de cálculo</span></p>
+                  <table class="grid">
+                    <tr><th>Fecha</th><th>Proveedor</th><th>Importe</th></tr>
+                    <tr><td>22/04</td><td>Gestoría</td><td>121,00 €</td></tr>
+                    <tr class="grid__new"><td>23/04</td><td>Proveedor de material</td><td>245,30 €</td></tr>
+                  </table>
+                  <p class="sheet__ok"><svg class="i"><use href="#i-check"/></svg>Anotada y archivada en Facturas/2026/04</p>
+                </div>
+              </div>
+              <figcaption><b>Por ejemplo:</b> cada factura que llega por correo se archiva y se anota sola en tu hoja de gastos.</figcaption>
+            </figure>
+            <a class="svc__link" href="#contacto" data-service="automatizacion">Hablar de esto <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+
+          <h3 class="svc__name">
+            <button class="svc__btn" type="button" id="svcB2" aria-expanded="false" aria-controls="svcP2">
+              <span>Soluciones con IA</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </h3>
+          <div class="svc__panel" id="svcP2" role="region" aria-labelledby="svcB2">
+            <p class="svc__desc">Integramos inteligencia artificial en tus procesos para leer, clasificar y preparar respuestas. Tú apruebas lo que sale.</p>
+            <figure class="svc__demo">
+              <div class="demo demo--ia" aria-hidden="true">
+                <div class="sheet">
+                  <p class="sheet__bar"><svg class="i"><use href="#i-chat"/></svg><b>Carlos M.</b><time>11:20</time></p>
+                  <p class="bubble">¿Hacéis envíos a Canarias? Es para un pedido de 3 cajas.</p>
+                </div>
+                <div class="sheet sheet--draft">
+                  <p class="sheet__bar"><svg class="i i--ia"><use href="#i-filo"/></svg><b>Respuesta preparada</b><span class="pill pill--ia">Consulta de envío</span></p>
+                  <p class="draft">Hola, Carlos. Sí, enviamos a Canarias. Te paso el coste para 3 cajas y el plazo de entrega en cuanto confirmes la dirección.</p>
+                  <p class="draft__actions"><span class="mini mini--primary">Aprobar y enviar</span><span class="mini">Editar</span></p>
+                </div>
+              </div>
+              <figcaption><b>Por ejemplo:</b> un asistente lee las consultas de tus clientes, las clasifica y deja la respuesta preparada para que solo la apruebes.</figcaption>
+            </figure>
+            <a class="svc__link" href="#contacto" data-service="ia">Hablar de esto <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+
+          <h3 class="svc__name">
+            <button class="svc__btn" type="button" id="svcB3" aria-expanded="false" aria-controls="svcP3">
+              <span>Gestión de clientes</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </h3>
+          <div class="svc__panel" id="svcP3" role="region" aria-labelledby="svcB3">
+            <p class="svc__desc">Creamos sistemas para organizar solicitudes, contactos y oportunidades comerciales en un solo sitio.</p>
+            <figure class="svc__demo">
+              <div class="demo demo--crm" aria-hidden="true">
+                <div class="board">
+                  <div class="board__col">
+                    <p class="board__h">Nuevas <span>2</span></p>
+                    <p class="card"><b>Marta R.</b><span>Reforma de local</span><span class="card__who">Responsable: Ana</span><span class="card__next">Llamar el martes</span></p>
+                    <p class="card card--dim"><b>Pedro S.</b><span>Mantenimiento</span></p>
+                  </div>
+                  <div class="board__col">
+                    <p class="board__h">En curso <span>1</span></p>
+                    <p class="card card--dim"><b>Lucía V.</b><span>Presupuesto anual</span></p>
+                  </div>
+                  <div class="board__col">
+                    <p class="board__h">Ganadas <span>1</span></p>
+                    <p class="card card--dim"><b>Jorge P.</b><span>Cocina completa</span></p>
+                  </div>
+                </div>
+              </div>
+              <figcaption><b>Por ejemplo:</b> cada solicitud entra a un único panel, con responsable y siguiente paso. Nada se pierde en el correo.</figcaption>
+            </figure>
+            <a class="svc__link" href="#contacto" data-service="gestion">Hablar de esto <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+
+          <h3 class="svc__name">
+            <button class="svc__btn" type="button" id="svcB4" aria-expanded="false" aria-controls="svcP4">
+              <span>Integraciones digitales</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </h3>
+          <div class="svc__panel" id="svcP4" role="region" aria-labelledby="svcB4">
+            <p class="svc__desc">Conectamos plataformas y aplicaciones para que compartan los mismos datos y nadie tenga que copiarlos.</p>
+            <figure class="svc__demo">
+              <div class="demo demo--sync" aria-hidden="true">
+                <p class="sync__record"><b>Pedido 2051</b><span>Jorge P., 3 artículos</span></p>
+                <ul class="sync__apps">
+                  <li><svg class="i"><use href="#i-form"/></svg><b>Tienda online</b><span>Pedido recibido</span></li>
+                  <li><svg class="i"><use href="#i-invoice"/></svg><b>Facturación</b><span>Factura creada</span></li>
+                  <li><svg class="i"><use href="#i-calendar"/></svg><b>Agenda</b><span>Entrega el viernes</span></li>
+                </ul>
+                <p class="sheet__ok"><svg class="i"><use href="#i-check"/></svg>Mismos datos en los tres programas</p>
+              </div>
+              <figcaption><b>Por ejemplo:</b> tu tienda, tu facturación y tu agenda dejan de ser islas y comparten los mismos datos.</figcaption>
+            </figure>
+            <a class="svc__link" href="#contacto" data-service="integraciones">Hablar de esto <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <p class="sec-note">Los ejemplos son ilustrativos: nombres, importes y programas cambian en cada negocio.</p>
       </div>
     </section>
 
-    <!-- ========== SERVICIOS ========== -->
-    <section class="services" id="servicios">
-      <div class="container">
-        <div class="head">
-          <h2 class="head__title">Lo que podemos quitarte de encima</h2>
-          <p class="head__desc">Soluciones tecnológicas diseñadas para transformar la forma en que trabaja tu negocio. Cada una, con un resultado que se nota desde la primera semana de uso.</p>
+    <!-- ========== CÓMO FUNCIONA (suelo tinta, recorrido al hacer scroll) ========== -->
+    <section class="sec how" id="como-funciona" aria-labelledby="howTitle">
+      <div class="wrap how__in">
+        <div class="how__text">
+          <h2 class="h2" id="howTitle">Así se resuelve una solicitud</h2>
+          <p class="how__lead">Sigue un mensaje de principio a fin. Tú decides qué se automatiza y qué pasa antes por tus manos.</p>
+          <ol class="how__steps" id="howSteps">
+            <li class="how__step" data-step="1">
+              <span class="how__n" aria-hidden="true">1</span>
+              <h3 class="how__t">Entra una solicitud</h3>
+              <p>Llega por correo, por WhatsApp o desde tu web, a cualquier hora. Ya no espera a que alguien la vea.</p>
+            </li>
+            <li class="how__step" data-step="2">
+              <span class="how__n" aria-hidden="true">2</span>
+              <h3 class="how__t">La IA la entiende</h3>
+              <p>Lee el mensaje, detecta qué pide el cliente y saca los datos que importan: quién, qué y cuándo.</p>
+            </li>
+            <li class="how__step" data-step="3">
+              <span class="how__n" aria-hidden="true">3</span>
+              <h3 class="how__t">Se conecta con lo que ya usas</h3>
+              <p>Consulta y actualiza tus programas. No tienes que cambiar de herramientas:</p>
+              <ul class="tools" aria-label="Herramientas que conectamos">
+                <li>Correo</li><li>WhatsApp</li><li>CRM</li><li>Hojas de cálculo</li><li>Facturación</li><li>Calendario</li><li>Tienda online</li><li>Almacenamiento</li>
+              </ul>
+            </li>
+            <li class="how__step" data-step="4">
+              <span class="how__n" aria-hidden="true">4</span>
+              <h3 class="how__t">Sale resuelta</h3>
+              <p>El cliente recibe su respuesta y la cita queda en tu agenda. Lo que necesita tu visto bueno te llega para que lo apruebes.</p>
+            </li>
+          </ol>
         </div>
 
-        <ul class="svc">
-          <li class="svc__row">
-            <div class="svc__name">
-              <svg class="i i--lg"><use href="#i-flow"/></svg>
-              <h3>Automatización de procesos</h3>
+        <div class="how__aside">
+          <div class="how__stage" id="howStage" data-step="4" aria-hidden="true">
+            <div class="chat">
+              <p class="chat__bar"><svg class="i"><use href="#i-chat"/></svg><b>Laura G.</b><span>WhatsApp</span></p>
+              <div class="chat__body">
+                <p class="msg-in"><span class="hl hl--1">Hola</span>, ¿tenéis hueco <span class="hl hl--2">el jueves por la tarde</span> para <span class="hl hl--3">una primera visita</span>?<time>09:05</time></p>
+                <p class="msg-out">Hola, Laura. Te confirmamos el jueves a las 17:30. Te mandaremos un recordatorio el día antes.<time>09:06</time></p>
+              </div>
             </div>
-            <div class="svc__body">
-              <p>Automatizamos tareas repetitivas y conectamos herramientas para mejorar la eficiencia de los negocios.</p>
-              <p class="svc__example"><strong>Por ejemplo:</strong> cada factura que llega por correo se archiva y se anota sola en tu hoja de gastos.</p>
+            <span class="hop hop--in"></span>
+            <div class="read">
+              <p class="read__bar"><svg class="i i--ia"><use href="#i-filo"/></svg><b>La IA lo lee</b></p>
+              <dl class="read__fields">
+                <div><dt>Quién</dt><dd>Laura G., cliente nueva</dd></div>
+                <div><dt>Qué</dt><dd>Primera visita</dd></div>
+                <div><dt>Cuándo</dt><dd>Jueves, por la tarde</dd></div>
+              </dl>
             </div>
-            <a class="svc__link" href="#contacto" data-service="automatizacion">Hablar de esto <svg class="i"><use href="#i-arrow"/></svg></a>
-          </li>
-          <li class="svc__row">
-            <div class="svc__name">
-              <svg class="i i--lg"><use href="#i-spark"/></svg>
-              <h3>Soluciones con IA</h3>
+            <span class="hop hop--out"></span>
+            <div class="cal-mini">
+              <p class="cal-mini__bar"><svg class="i"><use href="#i-calendar"/></svg><b>Agenda</b><span>Jueves</span></p>
+              <ol class="cal-mini__day">
+                <li><time>16:00</time><span class="ev ev--old">Visita de obra</span></li>
+                <li class="cal-mini__free"><time>17:30</time><span class="ev ev--free">Libre</span><span class="ev ev--new"><b>Laura G.</b><span>Confirmada</span></span></li>
+                <li><time>18:30</time><span class="ev ev--old">Llamada proveedor</span></li>
+              </ol>
             </div>
-            <div class="svc__body">
-              <p>Integramos inteligencia artificial en procesos empresariales para agilizar tareas y gestionar información.</p>
-              <p class="svc__example"><strong>Por ejemplo:</strong> un asistente lee las consultas de tus clientes, las clasifica y deja la respuesta preparada para que solo la apruebes.</p>
-            </div>
-            <a class="svc__link" href="#contacto" data-service="ia">Hablar de esto <svg class="i"><use href="#i-arrow"/></svg></a>
-          </li>
-          <li class="svc__row">
-            <div class="svc__name">
-              <svg class="i i--lg"><use href="#i-crm"/></svg>
-              <h3>Gestión de clientes</h3>
-            </div>
-            <div class="svc__body">
-              <p>Creamos sistemas para organizar solicitudes, contactos y oportunidades comerciales.</p>
-              <p class="svc__example"><strong>Por ejemplo:</strong> cada solicitud entra a un único panel, con responsable y siguiente paso. Nada se pierde en el correo.</p>
-            </div>
-            <a class="svc__link" href="#contacto" data-service="gestion">Hablar de esto <svg class="i"><use href="#i-arrow"/></svg></a>
-          </li>
-          <li class="svc__row">
-            <div class="svc__name">
-              <svg class="i i--lg"><use href="#i-link"/></svg>
-              <h3>Integraciones digitales</h3>
-            </div>
-            <div class="svc__body">
-              <p>Conectamos diferentes plataformas y aplicaciones para centralizar procesos.</p>
-              <p class="svc__example"><strong>Por ejemplo:</strong> tu tienda, tu facturación y tu agenda dejan de ser islas y comparten los mismos datos.</p>
-            </div>
-            <a class="svc__link" href="#contacto" data-service="integraciones">Hablar de esto <svg class="i"><use href="#i-arrow"/></svg></a>
-          </li>
-        </ul>
+          </div>
+          <p class="how__note">Ejemplo ilustrativo.</p>
+        </div>
       </div>
     </section>
 
-    <!-- ========== ANTES Y DESPUÉS ========== -->
-    <section class="compare" id="antes-despues">
-      <div class="container">
-        <div class="head">
-          <h2 class="head__title">Un lunes cualquiera en tu negocio</h2>
-          <p class="head__desc">Cambia el interruptor y compara cómo se resuelven las mismas cinco tareas, con y sin automatización.</p>
-        </div>
-
-        <div class="switch" role="group" aria-label="Elegir situación">
-          <button class="switch__btn is-on" type="button" data-mode="manual" aria-pressed="true">Sin automatizar</button>
-          <button class="switch__btn" type="button" data-mode="auto" aria-pressed="false">Con ARVYON</button>
+    <!-- ========== ANTES Y DESPUÉS (campo azul) ========== -->
+    <section class="sec cmp-sec" id="antes-despues" aria-labelledby="cmpTitle">
+      <div class="wrap">
+        <div class="cmp-head">
+          <h2 class="h2" id="cmpTitle">Un lunes cualquiera en tu negocio</h2>
+          <p class="cmp-head__lead">Mueve la palanca y compara cómo se resuelven las mismas cinco tareas, con y sin automatización.</p>
+          <div class="lever" role="group" aria-label="Elegir situación">
+            <button class="lever__opt switch__btn is-on" type="button" data-mode="manual" aria-pressed="true">Sin automatizar</button>
+            <span class="lever__track" aria-hidden="true"><span class="lever__knob"></span></span>
+            <button class="lever__opt switch__btn" type="button" data-mode="auto" aria-pressed="false">Con ARVYON</button>
+          </div>
         </div>
 
         <ul class="cmp" id="cmp" data-mode="manual">
@@ -340,110 +450,122 @@
       </div>
     </section>
 
-    <!-- ========== PROCESO ========== -->
-    <section class="process" id="proceso">
-      <div class="container">
-        <div class="head">
-          <h2 class="head__title">De la idea a la automatización</h2>
-          <p class="head__desc">Un método claro y eficiente para transformar tus procesos. En cada fase sabes qué recibes.</p>
+    <!-- ========== PROCESO (suelo claro, escalera al ángulo del filo) ========== -->
+    <section class="sec sec--cal proc" id="proceso" aria-labelledby="procTitle">
+      <div class="wrap">
+        <div class="proc-head">
+          <h2 class="h2" id="procTitle">De la idea a la automatización</h2>
+          <p class="proc-head__lead">Cuatro fases. En cada una sabes qué recibes antes de pasar a la siguiente.</p>
         </div>
-
-        <ol class="steps">
+        <ol class="steps" id="steps">
           <li class="step">
             <span class="step__n" aria-hidden="true">1</span>
             <h3 class="step__t">Análisis</h3>
-            <p class="step__d">Estudiamos las necesidades y los procesos del negocio.</p>
+            <p class="step__d">Vemos cómo trabajáis hoy: qué llega, quién lo atiende y en qué programas.</p>
             <p class="step__out"><strong>Recibes</strong> un mapa de tus procesos y de dónde se pierde el tiempo.</p>
           </li>
           <li class="step">
             <span class="step__n" aria-hidden="true">2</span>
             <h3 class="step__t">Estrategia</h3>
-            <p class="step__d">Diseñamos una solución adaptada a sus necesidades.</p>
+            <p class="step__d">Elegimos qué automatizar primero y con qué herramientas, según lo que más te ahorra.</p>
             <p class="step__out"><strong>Recibes</strong> un plan con prioridades, herramientas y plazos.</p>
           </li>
           <li class="step">
             <span class="step__n" aria-hidden="true">3</span>
             <h3 class="step__t">Desarrollo</h3>
-            <p class="step__d">Construimos, integramos y probamos la automatización.</p>
+            <p class="step__d">Construimos las automatizaciones, las conectamos con tus programas y las probamos.</p>
             <p class="step__out"><strong>Recibes</strong> la automatización funcionando, probada con tus datos.</p>
           </li>
           <li class="step">
             <span class="step__n" aria-hidden="true">4</span>
             <h3 class="step__t">Implementación</h3>
-            <p class="step__d">Entregamos el sistema y ofrecemos soporte.</p>
+            <p class="step__d">La ponemos en marcha, enseñamos a tu equipo a usarla y seguimos atentos.</p>
             <p class="step__out"><strong>Recibes</strong> el sistema en marcha, explicado y con soporte continuo.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- ========== SOBRE NOSOTROS ========== -->
-    <section class="about" id="sobre-nosotros">
-      <div class="container about__inner">
-        <div class="about__lead">
-          <h2 class="about__title">La tecnología debe simplificar el trabajo, no complicarlo.</h2>
+    <!-- ========== SOBRE NOSOTROS (suelo tinta) ========== -->
+    <section class="sec about" id="sobre-nosotros" aria-labelledby="aboutTitle">
+      <div class="wrap about__in">
+        <h2 class="about__title" id="aboutTitle">La tecnología debe simplificar el trabajo, no complicarlo.</h2>
+        <div class="about__body">
           <p class="about__text">En ARVYON creamos soluciones digitales que permiten a los negocios aprovechar la automatización y la inteligencia artificial de forma práctica, eficiente y accesible.</p>
-          <a href="#contacto" class="btn btn--primary">Hablemos de tu negocio <svg class="i"><use href="#i-arrow"/></svg></a>
+          <ul class="about__list">
+            <li>
+              <h3>Partimos de cómo trabajas</h3>
+              <p>No usamos plantillas: cada sistema se diseña sobre tu forma de trabajar y tus programas.</p>
+            </li>
+            <li>
+              <h3>Te lo explicamos claro</h3>
+              <p>Cada paso en lenguaje llano. No hace falta saber de IA para sacarle partido.</p>
+            </li>
+            <li>
+              <h3>Seguimos después de entregar</h3>
+              <p>Ajustamos y ampliamos lo que construimos cuando tu negocio lo necesita.</p>
+            </li>
+          </ul>
+          <a href="#contacto" class="btn btn--primary">Hablemos de tu negocio <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <ul class="about__list">
-          <li>
-            <h3>Soluciones a medida</h3>
-            <p>Partimos de cómo trabajas hoy, no de una plantilla. Cada sistema se diseña para tu negocio.</p>
-          </li>
-          <li>
-            <h3>Tecnología accesible</h3>
-            <p>Te explicamos cada paso en lenguaje claro. No hace falta saber de IA para beneficiarte de ella.</p>
-          </li>
-          <li>
-            <h3>Soporte continuo</h3>
-            <p>La entrega no es el final. Seguimos a tu lado para ajustar y ampliar lo que construimos.</p>
-          </li>
-        </ul>
+        <!--
+          HUECO PARA FOTOGRAFÍA REAL DEL EQUIPO (sustituir este bloque por un <img>):
+          - Horizontal 3:2, mínimo 2400 × 1600 px, exportada en WebP o AVIF.
+          - El equipo trabajando de verdad: dos o tres personas en una mesa, una pantalla
+            con una hoja de cálculo o un correo a la vista. Nada de poses ni manos chocando.
+          - Luz natural lateral (ventana a un lado), fondo de oficina sencillo y sin logotipos ajenos.
+          - Colores neutros en la ropa; que no compita con el azul de la marca.
+          - Texto alternativo que describa la escena, p. ej. «El equipo de ARVYON revisando una automatización».
+        -->
+        <figure class="photo-slot about__photo">
+          <figcaption><b>Espacio para una fotografía del equipo</b><span>Horizontal 3:2. El equipo trabajando en una mesa, con luz natural lateral.</span></figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- ========== PREGUNTAS ========== -->
-    <section class="faq" id="preguntas">
-      <div class="container faq__inner">
-        <div class="head head--side">
-          <h2 class="head__title">Preguntas frecuentes</h2>
-          <p class="head__desc">¿Tienes otra duda? Escríbenos a <a class="link" href="mailto:info@arvyon.com">info@arvyon.com</a>.</p>
+    <!-- ========== PREGUNTAS (suelo claro) ========== -->
+    <section class="sec sec--cal faq" id="preguntas" aria-labelledby="faqTitle">
+      <div class="wrap faq__in">
+        <div class="faq__head">
+          <h2 class="h2" id="faqTitle">Preguntas frecuentes</h2>
+          <p>¿Tienes otra duda? Escríbenos a <a class="link" href="mailto:info@arvyon.com">info@arvyon.com</a>.</p>
         </div>
         <div class="faq__list">
           <details class="qa">
-            <summary>¿Tengo que cambiar las herramientas que uso?<svg class="i"><use href="#i-plus"/></svg></summary>
+            <summary><span>¿Tengo que cambiar las herramientas que uso?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <p>No necesariamente. Partimos de lo que ya usas y lo conectamos. Solo recomendamos cambiar algo cuando de verdad os frena.</p>
           </details>
           <details class="qa">
-            <summary>¿Cuánto tarda y cuánto cuesta?<svg class="i"><use href="#i-plus"/></svg></summary>
+            <summary><span>¿Cuánto tarda y cuánto cuesta?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <p>Depende del alcance. Después del análisis te presentamos un plan con plazos y presupuesto, antes de construir nada.</p>
           </details>
           <details class="qa">
-            <summary>¿Necesito saber de tecnología?<svg class="i"><use href="#i-plus"/></svg></summary>
+            <summary><span>¿Necesito saber de tecnología?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <p>No. Te lo explicamos en lenguaje claro y entregamos el sistema listo para usar.</p>
           </details>
           <details class="qa">
-            <summary>¿Qué pasa con los datos de mi negocio?<svg class="i"><use href="#i-plus"/></svg></summary>
+            <summary><span>¿Qué pasa con los datos de mi negocio?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <p>Trabajamos solo sobre los procesos acordados y te explicamos qué información pasa por cada herramienta.</p>
           </details>
           <details class="qa">
-            <summary>¿Qué ocurre después de la entrega?<svg class="i"><use href="#i-plus"/></svg></summary>
+            <summary><span>¿Qué ocurre después de la entrega?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <p>Seguimos contigo. Ofrecemos soporte continuo para corregir, ajustar y ampliar lo que hemos construido.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- ========== CONTACTO ========== -->
-    <section class="contact" id="contacto">
-      <div class="container">
-        <div class="contact__panel">
-          <div class="contact__info">
-            <h2 class="contact__title">Cuéntanos qué necesitas.</h2>
-            <p class="contact__desc">Completa el formulario y nos pondremos en contacto contigo para analizar tu proyecto y encontrar la mejor solución.</p>
-            <a class="contact__mail" href="mailto:info@arvyon.com"><svg class="i"><use href="#i-mail"/></svg> info@arvyon.com</a>
-          </div>
+    <!-- ========== CONTACTO (suelo tinta) ========== -->
+    <section class="sec contact" id="contacto" aria-labelledby="contactTitle">
+      <div class="wrap contact__in">
+        <div class="contact__info">
+          <h2 class="contact__title" id="contactTitle">Cuéntanos qué necesitas.</h2>
+          <p class="contact__desc">Cuéntanos qué tarea te gustaría dejar de hacer a mano. Te responderemos por correo para analizar tu caso y proponerte por dónde empezar.</p>
+          <a class="contact__mail" href="mailto:info@arvyon.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>info@arvyon.com</a>
+        </div>
 
+        <div class="contact__panel">
+          <p class="contact__bar"><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg><span>Nueva solicitud</span><span class="contact__bar-meta">Llega a nuestra bandeja de entrada</span></p>
           <form class="form" id="contactForm" novalidate>
             <div class="form__row">
               <div class="field">

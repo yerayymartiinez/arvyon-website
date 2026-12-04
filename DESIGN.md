@@ -32,16 +32,28 @@ colors:
 typography:
   display:
     fontFamily: "Zalando Sans Expanded, Arial, sans-serif"
-    fontSize: "clamp(2.25rem, 1.05rem + 4.6vw, 5.25rem)"
+    fontSize: "clamp(2.125rem, 1rem + 4.5vw, 5.25rem)"
     fontWeight: 700
     lineHeight: 0.98
     letterSpacing: "-0.035em"
+  statement:
+    fontFamily: "Zalando Sans Expanded, Arial, sans-serif"
+    fontSize: "clamp(2rem, 1rem + 4vw, 4.5rem)"
+    fontWeight: 650
+    lineHeight: 1.04
+    letterSpacing: "-0.032em"
   headline:
     fontFamily: "Zalando Sans Expanded, Arial, sans-serif"
     fontSize: "clamp(1.875rem, 1.2rem + 2.6vw, 3.5rem)"
     fontWeight: 650
     lineHeight: 1.02
     letterSpacing: "-0.03em"
+  subhead:
+    fontFamily: "Zalando Sans Expanded, Arial, sans-serif"
+    fontSize: "clamp(1.5rem, 1.1rem + 1.1vw, 2.25rem)"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "-0.025em"
   title:
     fontFamily: "Zalando Sans Expanded, Arial, sans-serif"
     fontSize: "clamp(1.1875rem, 1.02rem + 0.7vw, 1.5rem)"
@@ -192,8 +204,10 @@ Negro profundo y azul de marca, con el violeta reservado a la IA y un ámbar cá
 Ambas se sirven desde `assets/fonts` como WOFF2 variables completos (sin recortar), con su licencia OFL al lado.
 
 ### Hierarchy
-- **Display** (700, clamp 2,25 → 5,25 rem, 0,98): solo el titular de la portada.
+- **Display** (700, clamp 2,125 → 5,25 rem, 0,98): solo el titular de la portada.
+- **Statement** (650, clamp 2 → 4,5 rem, 1,04): la declaración de «Sobre nosotros». Nunca supera al titular de la portada.
 - **Headline** (650, clamp 1,875 → 3,5 rem, 1,02): títulos de sección.
+- **Subhead** (600, clamp 1,5 → 2,25 rem, 1,1): el índice de servicios.
 - **Title** (600, clamp 1,19 → 1,5 rem, 1,15): títulos de servicio, fase, pregunta y paso.
 - **Lead** (400, clamp 1,125 → 1,31 rem, 1,5): entradillas, máximo 34 em de ancho.
 - **Body** (400, 1,0625 rem, 1,6): texto corrido, máximo unos 65 caracteres por línea.
@@ -212,7 +226,7 @@ Contenedor de 1280 px con márgenes laterales de clamp(20 px, 4 vw, 48 px). Ret�
 
 Cada sección tiene una composición distinta: escena a todo el ancho (portada), índice con vista previa (servicios), escenario fijo con pasos que avanzan al bajar (cómo funciona), filas con palanca sobre campo azul (antes y después), escalera ascendente siguiendo el ángulo del filo (proceso), declaración tipográfica con hueco fotográfico (sobre nosotros), dos columnas con título fijo (preguntas) y formulario como panel de entrada (contacto).
 
-Puntos de corte: 1180 px (menú completo), 960 px (columnas a una), 640 px (móvil). Todo se prueba de 360 a 1920 px y en horizontal en móvil.
+Puntos de corte: 1180 px (menú completo), 1024 px (la escalera del proceso pasa a lista vertical), 960 px (columnas a una), 640 px (móvil). Todo se prueba de 360 a 1920 px y en horizontal en móvil.
 
 ## Elevation & Depth
 
