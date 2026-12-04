@@ -28,7 +28,7 @@
       document.documentElement.classList.toggle('is-locked', open);
     }
     toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
-    $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    $$('a', nav).concat($$('.hdr__cta', el)).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
     });
@@ -37,6 +37,8 @@
     var links = $$('.hdr__list a');
     var map = {};
     links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    /* Se observan todas las secciones, también portada y contacto, que no
+       tienen enlace: al llegar a ellas no queda marcada ninguna otra. */
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
@@ -46,7 +48,7 @@
           if (a) a.setAttribute('aria-current', 'true');
         });
       }, { rootMargin: '-45% 0px -50% 0px' });
-      Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+      $$('main > section[id]').forEach(function (s) { io.observe(s); });
     }
   })();
 

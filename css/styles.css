@@ -399,6 +399,16 @@ html.is-locked { overflow: hidden; }
   .hdr__nav .btn { min-height: 52px; font-size: var(--fs-body); }
 }
 
+/* La acción principal sigue en la barra cuando el menú se pliega, siempre
+   que quepa junto al logotipo (desde 480 px). Por debajo vive en el menú,
+   al alcance del pulgar. */
+.hdr__cta { display: none; }
+@media (min-width: 30rem) and (max-width: 73.74rem) {
+  .hdr__in { gap: var(--s4); }
+  .hdr__cta { display: inline-flex; flex: none; margin-left: auto; }
+  .hdr__nav .btn { display: none; }
+}
+
 /* Pantallas de 360 px: el logotipo cede sitio al botón de las páginas legales */
 @media (max-width: 23.99rem) {
   .hdr__logo img { width: 162px; height: 27px; }
@@ -466,6 +476,10 @@ html.is-locked { overflow: hidden; }
   height: calc(100% + 120px);
   pointer-events: none;
   user-select: none;
+  /* El SVG llena su caja recortando («slice»); sin este fundido, la cola del
+     trazo chocaba con el borde inferior de la caja y acababa cortada en seco. */
+  -webkit-mask-image: linear-gradient(to top, transparent, var(--tinta) 24%);
+  mask-image: linear-gradient(to top, transparent, var(--tinta) 24%);
 }
 
 .scene__wires {
@@ -566,9 +580,11 @@ html.is-locked { overflow: hidden; }
 }
 .msg__state { display: grid; justify-items: end; }
 .msg__state > .pill { grid-area: 1 / 1; transition: opacity var(--t-mid) linear; }
-.msg__state > .pill--done { opacity: 0; }
-.msg.is-done .msg__state > .pill--manual { opacity: 0; }
-.msg.is-done .msg__state > .pill--done { opacity: 1; }
+/* Igual que las filas: primero sale una píldora y luego entra la otra */
+.msg__state > .pill--manual { transition-delay: 120ms; }
+.msg__state > .pill--done { opacity: 0; transition-duration: 160ms; }
+.msg.is-done .msg__state > .pill--manual { opacity: 0; transition-delay: 0ms; transition-duration: 160ms; }
+.msg.is-done .msg__state > .pill--done { opacity: 1; transition-delay: 120ms; transition-duration: var(--t-mid); }
 .msg.is-done .msg__top b,
 .msg.is-done .msg__txt { color: var(--texto-3); }
 
@@ -625,6 +641,12 @@ html.is-locked { overflow: hidden; }
 .row__b { opacity: 0; transform: translateY(-10px); }
 .win--out.is-done .row__a { opacity: 0; transform: translateY(10px); }
 .win--out.is-done .row__b { opacity: 1; transform: none; }
+/* La fila saliente se va antes de que entre la nueva: nunca se leen dos
+   textos superpuestos, ni al resolver ni al volver a empezar el bucle. */
+.row > .row__a { transition-delay: 160ms; }
+.row > .row__b { transition-duration: 240ms; }
+.win--out.is-done .row > .row__a { transition-delay: 0ms; transition-duration: 240ms; }
+.win--out.is-done .row > .row__b { transition-delay: 160ms; transition-duration: var(--t-slow); }
 .row__t { display: grid; min-width: 0; margin-right: auto; }
 .row__t b { color: var(--texto); font-size: var(--fs-label); white-space: nowrap; }
 .row__t span { color: var(--texto-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -725,12 +747,27 @@ html.is-locked { overflow: hidden; }
     width: auto;
     grid-area: 1 / 1;
     transform-origin: 50% 0;
-    transition: transform var(--t-slow) var(--ease-out), opacity var(--t-slow) var(--ease-out);
+    transition: transform var(--t-slow) var(--ease-out);
+  }
+  /* Las cartas de atrás se oscurecen con un velo, no con su propia opacidad:
+     así la carta que pasa al frente es opaca desde el primer instante y no
+     deja ver el texto de la de detrás mientras se reparte. */
+  .scene__outs > .win::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--tinta);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--t-slow) var(--ease-out);
   }
   .scene__outs .day li:last-child { display: none; }
   .scene__outs > .d0 { z-index: 3; }
-  .scene__outs > .d1 { z-index: 2; transform: translateY(-11px) scale(.96); opacity: .7; }
-  .scene__outs > .d2 { z-index: 1; transform: translateY(-22px) scale(.92); opacity: .42; }
+  .scene__outs > .d1 { z-index: 2; transform: translateY(-11px) scale(.96); }
+  .scene__outs > .d2 { z-index: 1; transform: translateY(-22px) scale(.92); }
+  .scene__outs > .d1::after { opacity: .3; }
+  .scene__outs > .d2::after { opacity: .58; }
 }
 
 @media (max-width: 47.99rem) {
@@ -1380,8 +1417,14 @@ html.is-locked { overflow: hidden; }
   .how__steps.is-synced .how__step:last-child { min-height: max(58vh, 420px); }
 }
 
+/* En una columna, primero se ve y luego se explica: el escenario va tras la
+   entradilla y los pasos debajo. Solo cambia el orden visual; el escenario es
+   decorativo (aria-hidden) y no tiene nada enfocable. */
 @media (max-width: 59.99rem) {
-  .how__aside { max-width: 40rem; }
+  .how__in { display: flex; flex-direction: column; row-gap: 0; }
+  .how__text { display: contents; }
+  .how__aside { order: 1; margin-top: var(--s7); max-width: 40rem; }
+  .how__steps { order: 2; margin-top: var(--s8); }
   .how__stage { --hop: 32px; }
   .chat { grid-column: 1 / 12; }
   .read { grid-column: 3 / -1; }
@@ -1641,13 +1684,13 @@ html.is-locked { overflow: hidden; }
   .steps.is-armed .step::after { transform: scaleY(0); }
   .steps.is-armed .step__n { opacity: 0; transform: translateY(-50%) scale(.6); }
   .steps.is-armed .step > :not(.step__n) { opacity: 0; transform: translateY(12px); }
-  .steps.is-drawn .step::after { transform: none; transition: transform 180ms var(--ease-io) calc(var(--o) * 520ms); }
-  .steps.is-drawn .step::before { transform: none; transition: transform 460ms var(--ease-out) calc(var(--o) * 520ms + 160ms); }
-  .steps.is-drawn .step__n { opacity: 1; transform: translateY(-50%); transition: opacity 200ms linear calc(var(--o) * 520ms + 160ms), transform 420ms var(--ease-out) calc(var(--o) * 520ms + 160ms); }
+  .steps.is-drawn .step::after { transform: none; transition: transform 180ms var(--ease-io) calc(var(--o) * 380ms); }
+  .steps.is-drawn .step::before { transform: none; transition: transform 460ms var(--ease-out) calc(var(--o) * 380ms + 160ms); }
+  .steps.is-drawn .step__n { opacity: 1; transform: translateY(-50%); transition: opacity 200ms linear calc(var(--o) * 380ms + 160ms), transform 420ms var(--ease-out) calc(var(--o) * 380ms + 160ms); }
   .steps.is-drawn .step > :not(.step__n) {
     opacity: 1;
     transform: none;
-    transition: opacity 500ms linear calc(var(--o) * 520ms + 360ms), transform 700ms var(--ease-out) calc(var(--o) * 520ms + 360ms);
+    transition: opacity 500ms linear calc(var(--o) * 380ms + 360ms), transform 700ms var(--ease-out) calc(var(--o) * 380ms + 360ms);
   }
 }
 
@@ -2091,6 +2134,8 @@ html.is-locked { overflow: hidden; }
   .hdr__logo,
   .ftr__logo { forced-color-adjust: none; background: var(--tinta); }
   body, .sec--cal, .cmp-sec, .legal { background-image: none; }
+  /* Los marcos de las ventanas son sombras y el sistema las quita: contorno propio */
+  .win, .chat, .read, .cal-mini { outline: 1px solid CanvasText; outline-offset: -1px; }
 }
 
 /* ---------- Movimiento reducido ---------- */

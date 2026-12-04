@@ -204,7 +204,7 @@ Negro profundo y azul de marca, con el violeta reservado a la IA y un ámbar cá
 Ambas se sirven desde `assets/fonts` como WOFF2 variables completos (sin recortar), con su licencia OFL al lado. Los «Respaldo» no son fuentes nuevas: son Arial con `size-adjust` y métricas verticales ajustadas a cada familia (119 % para la de titulares, 99,6 % y 94 % para la de texto), para que el cambio de fuente al cargar no mueva el texto.
 
 ### Hierarchy
-- **Display** (700, clamp 2 → 5,25 rem, 0,98): solo el titular de la portada; a 360 px cada frase cabe en una línea.
+- **Display** (700, clamp 2 → 5,25 rem, 0,98): solo el titular de la portada; en móvil ocupa tres líneas y «Más crecimiento.» nunca se parte; desde tablet, una frase por línea.
 - **Statement** (650, clamp 2 → 4,5 rem, 1,04): la declaración de «Sobre nosotros». Nunca supera al titular de la portada.
 - **Headline** (650, clamp 1,875 → 3,5 rem, 1,02): títulos de sección.
 - **Subhead** (600, clamp 1,5 → 2,25 rem, 1,1): el índice de servicios.
@@ -224,9 +224,9 @@ Ambas se sirven desde `assets/fonts` como WOFF2 variables completos (sin recorta
 
 Contenedor de 1280 px con márgenes laterales de clamp(20 px, 4 vw, 48 px). Retícula de 12 columnas implícita; las secciones la rompen a propósito con columnas asimétricas (5/7, 4/8) y solapes. Espaciado en base 4: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128. Separación vertical de sección: clamp(88 px, 11 vw, 168 px); siempre más aire encima de un título que debajo.
 
-Cada sección tiene una composición distinta: escena a todo el ancho (portada), índice con vista previa (servicios), escenario fijo con pasos que avanzan al bajar (cómo funciona), filas con palanca sobre campo azul (antes y después), escalera ascendente siguiendo el ángulo del filo (proceso), declaración tipográfica con hueco fotográfico (sobre nosotros), dos columnas con título fijo (preguntas) y formulario como panel de entrada (contacto). El pie es una firma sobria sobre tinta: logotipo completo, índice de la página que arranca a la altura del panel del formulario y letra pequeña. Las páginas legales son documentos sobre cal, con el título fijo a la izquierda y el texto a 66 caracteres de ancho; los datos pendientes del titular siguen en amarillo.
+Cada sección tiene una composición distinta: escena a todo el ancho (portada), índice con vista previa (servicios), escenario fijo con pasos que avanzan al bajar (cómo funciona; en una columna el escenario va antes que los pasos: primero se ve y luego se explica), filas con palanca sobre campo azul (antes y después), escalera ascendente siguiendo el ángulo del filo (proceso), declaración tipográfica con hueco fotográfico (sobre nosotros), dos columnas con título fijo (preguntas) y formulario como panel de entrada (contacto). El pie es una firma sobria sobre tinta: logotipo completo, índice de la página que arranca a la altura del panel del formulario y letra pequeña. Las páginas legales son documentos sobre cal, con el título fijo a la izquierda y el texto a 66 caracteres de ancho; los datos pendientes del titular siguen en amarillo.
 
-Puntos de corte: 1280 px (contacto a dos columnas), 1180 px (menú completo), 1024 px (la escalera del proceso pasa a lista vertical), 960 px (columnas a una), 768 px (firma e índice del pie lado a lado), 640 px (móvil). Todo se prueba de 360 a 1920 px y en horizontal en móvil.
+Puntos de corte: 1280 px (contacto a dos columnas), 1180 px (menú completo; por debajo el CTA sigue en la barra hasta 480 px y, más estrecho, vive al pie del menú), 1024 px (la escalera del proceso pasa a lista vertical), 960 px (columnas a una), 768 px (firma e índice del pie lado a lado), 640 px (móvil). Todo se prueba de 360 a 1920 px y en horizontal en móvil.
 
 ## Elevation & Depth
 
