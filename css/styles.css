@@ -943,7 +943,7 @@ html.is-locked { overflow: hidden; }
   .svc-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: var(--s7); }
   .svc.is-enhanced {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: repeat(4, auto) 1fr;
+    grid-template-rows: repeat(5, auto) 1fr;
     column-gap: clamp(40px, 5vw, 96px);
   }
   .svc.is-enhanced > .svc__name { grid-column: 1; }
@@ -951,7 +951,8 @@ html.is-locked { overflow: hidden; }
   .svc.is-enhanced > .svc__name:nth-of-type(2) { grid-row: 2; }
   .svc.is-enhanced > .svc__name:nth-of-type(3) { grid-row: 3; }
   .svc.is-enhanced > .svc__name:nth-of-type(4) { grid-row: 4; }
-  .svc.is-enhanced > .svc__name:nth-of-type(4) .svc__btn { box-shadow: inset 0 1px 0 var(--linea-osc), inset 0 -1px 0 var(--linea-osc); }
+  .svc.is-enhanced > .svc__name:nth-of-type(5) { grid-row: 5; }
+  .svc.is-enhanced > .svc__name:nth-of-type(5) .svc__btn { box-shadow: inset 0 1px 0 var(--linea-osc), inset 0 -1px 0 var(--linea-osc); }
   .svc.is-enhanced > .svc__panel {
     grid-column: 2;
     grid-row: 1 / -1;
@@ -2224,3 +2225,17 @@ html.is-locked { overflow: hidden; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Demo de reservas: mantiene la estética de las ventanas de servicios. */
+.demo--web { grid-template-columns: minmax(0, 1fr); min-height: 360px; }
+.demo--web .web-demo { grid-column: 1 / -1; width: 100%; }
+.web-demo__body { display: grid; gap: 12px; padding: clamp(16px, 3vw, 32px); }
+.web-demo__eyebrow { color: var(--azul-tinta); font-weight: 600; }
+.web-demo__title { font-family: var(--f-display); font-size: clamp(18px, 2.2vw, 28px); font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; }
+.web-demo__times { display: flex; flex-wrap: wrap; gap: 8px; }
+.web-demo__time { background: var(--papel); color: var(--texto-osc); padding: 10px 14px; border: 1px solid var(--linea-osc); border-radius: var(--r-sm); cursor: pointer; font: inherit; }
+.web-demo__time:hover, .web-demo__time[aria-pressed="true"] { border-color: var(--azul-tinta); color: var(--azul-tinta); }
+.web-demo__time[aria-pressed="true"] { font-weight: 700; box-shadow: inset 0 0 0 1px currentColor; }
+.web-demo__time:focus-visible { outline: 2px solid var(--azul-tinta); outline-offset: 3px; }
+.web-demo__status { color: var(--azul-tinta); min-height: 2.8em; overflow-wrap: anywhere; }
+@media (max-width: 22.49rem) { .demo--web { min-height: auto; } .web-demo__time { flex: 1 1 100%; } .web-demo .sheet__bar { flex-wrap: wrap; padding-block: 8px; } .web-demo .sheet__bar > span { margin-left: 0; white-space: normal; } }

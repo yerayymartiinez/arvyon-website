@@ -435,9 +435,20 @@
   /* ==========================================================
      SERVICIOS: "Hablar de esto" preselecciona el servicio
      ========================================================== */
+  (function webDemo() {
+    var status = $('#webDemoStatus'), buttons = $('[data-demo-time]');
+    if (!status || !buttons.length) return;
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        buttons.forEach(function (other) { other.setAttribute('aria-pressed', String(other === button)); });
+        status.textContent = 'Cita simulada confirmada a las ' + button.getAttribute('data-demo-time') + '. No se ha realizado ninguna reserva real.';
+      });
+    });
+  })();
+
   (function servicePreset() {
     var select = $('#servicio');
-    var names = { automatizacion: 'Automatización de procesos', ia: 'Soluciones con IA', gestion: 'Gestión de clientes', integraciones: 'Integraciones digitales' };
+    var names = { automatizacion: 'Automatización de procesos', ia: 'Soluciones con IA', gestion: 'Gestión de clientes', integraciones: 'Integraciones digitales', web: 'Desarrollo web y reservas' };
     $$('[data-service]').forEach(function (a) {
       a.addEventListener('click', function () { if (select) select.value = names[a.getAttribute('data-service')] || ''; });
     });

@@ -82,3 +82,9 @@ Debe terminar sin pendientes antes de hacer pública la web. Si algún día aña
 ## Licencia
 
 © 2026 ARVYON. Todos los derechos reservados.
+
+## Preparación 2027 (redesign-web)
+
+- Se incorpora Desarrollo web y reservas al selector de servicios y al formulario. Incluye una demo interactiva local: no recoge datos ni crea citas reales.
+- Los presupuestos y el soporte se acuerdan según el alcance, sin prometer precios ni plazos universales.
+- Pendiente antes de publicar: confirmar la situación legal y fiscal, completar los datos reales del titular con asesoramiento, verificar el envío de correo en un entorno autorizado y revisar móvil y escritorio. No guardar datos personales ni credenciales en este repositorio.
